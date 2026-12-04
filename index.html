@@ -1799,6 +1799,7 @@
 .home-grey-links a:hover,.home-grey-links a:focus-visible{color:#fff;border-color:rgba(var(--accent),1)}
 @media(max-width:720px){.home-grey-grid{grid-template-columns:1fr;gap:20px}.home-grey-feature{margin:32px auto 40px}.home-grey-feature .grey-preview{aspect-ratio:16/9}}
 </style>
+<script>if(new URLSearchParams(location.search).get("card") === "Midnight Miso") location.replace("signal-lock.html#midnight-miso");</script>
 </head>
 <body>
 <header class="site-header">
@@ -2010,7 +2011,7 @@ const PROJECTS = [
     heroVideo: './videos/Hero_Back_Xr.mp4',
     sectionMeta: 'Perceptual Feedback\nVisual Prototyping\nSpatial Interaction',
     cards: [
-      { title: 'Signal Lock', desc: 'Targeting, scanning, and readable control logic for a defense-adjacent interface study.', link: 'signal-lock.html', mediaType: 'video', media: './videos/X_Signal_Lock_2.mp4' },
+      { title: 'Signal Lock', desc: 'Spatial targeting, wearable interaction and autonomous delivery across screen and world.', link: 'signal-lock.html', mediaType: 'video', media: './videos/X_Signal_Lock_2.mp4' },
       { title: 'Spatial Companion', desc: 'Persistent presence, state expression, and lightweight augmented behavior.', link: 'spatial-companion.html', mediaType: 'video', media: './videos/X_Spatial_Dance.mp4' },
       { title: 'Mixed Reality Prototypes', desc: 'Gaze, sensing, spatial interfaces, and AR/VR studies from Meta research and independent exploration.', link: null, mediaType: 'video', media: './videos/Mixed_Reality.mp4' }
     ]
@@ -2027,8 +2028,7 @@ const PROJECTS = [
     cards: [
       { title: 'Architecture', desc: 'Architectural design, kinetic envelopes, fabrication and computational form finding.', link: null, mediaType: 'image', media: './images/SD_A_Craft_7.jpg' },
       { title: 'To Hell With It', desc: 'Shipped environment work combining authored atmosphere, gameplay readability, and stylized lighting.', link: null, mediaType: 'image', media: './images/SD_THWT_Sintral.jpg' },
-      { title: 'Naoko Shrine', desc: 'Focused study in lighting, material, and spatial sequencing within a stylized forest shrine.', link: null, mediaType: 'video', media: './videos/A_Naoko_Flyby.mp4' },
-      { title: 'Midnight Miso', desc: 'Dense nocturnal environment focused on routing, vertical layering, and cinematic lighting.', link: null, mediaType: 'video', media: './videos/A_Midnight.mp4' }
+      { title: 'Naoko Shrine', desc: 'Focused study in lighting, material, and spatial sequencing within a stylized forest shrine.', link: null, mediaType: 'video', media: './videos/A_Naoko_Flyby.mp4' }
     ]
   },
   {
@@ -2043,7 +2043,7 @@ const PROJECTS = [
     cards: [
       { title: 'Grey Residence', desc: 'Kinetic screening, digital fabrication, daylight and mixed-scale architectural interaction.', link: 'grey-residence.html', mediaType: 'grey-montage', media: './images/Grey_Exterior_Context.png' },
       { title: 'Campus Obscura', desc: 'Pinhole optics, particle systems, and cinematic montage as architectural research.', link: 'campus-obscura.html', mediaType: 'image', media: './images/Thesis_Panel_1.png' },
-      { title: 'Reality Labs / Design Research', desc: 'Selected experiments in gaze, sensing, adaptive dimming and spatial interfaces from Meta Reality Labs Research (2021–2025) and independent exploration.', link: 'https://docs.google.com/presentation/d/e/2PACX-1vQFyMGypw-De7zlWaWidYRtkHpePq41Ui5wZQJidwK0tOWun0NLTfi-99N8vmfDd4KC6DfxJz3brkAC/pub?start=false&loop=false&delayms=3000', external: true, mediaType: 'video', media: './videos/Mixed_Reality.mp4' }
+      { title: 'Reality Labs / Design Research', desc: 'Selected experiments in gaze, sensing, adaptive dimming and spatial interfaces from Meta Reality Labs Research (2021–2025) and independent exploration.', link: null, mediaType: 'video', media: './videos/Mixed_Reality.mp4' }
     ]
   },
   {
@@ -2076,76 +2076,6 @@ const SPATIAL_DETAIL = {
       </div>
 <div class="detail-close-row"><button class="detail-close" type="button">Close detail</button></div>
     </div>`,
-  'Midnight Miso': `
-    <div class="detail-frame">
-      <div class="detail-top">
-        <div class="detail-hero"><img src="./images/SD_Midnight_Miso_Hero.png" alt="Midnight Miso hero still"></div>
-        <div class="detail-meta">
-          <div class="detail-kicker">Spatial Designs / Mini case study</div>
-          <div class="detail-title">Midnight Miso</div>
-          <div class="detail-copy">Autonomous food system embedded in dense urban space. A network of agents navigates layered architecture through position, visibility, routing, and proximity across a compressed vertical city block.</div>
-          <div class="detail-copy" style="color:rgba(100,200,255,.42);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:'DM Mono',monospace">Environment art · Spatial ordering · Embodied UI</div>
-        </div>
-      </div>
-      <div class="spatial-case" style="margin-top:16px">
-        <section class="spatial-section miso-system-section">
-          <div class="miso-system-layout">
-            <div class="miso-system-video">
-              <video src="./videos/A_Midnight.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Spatial ordering system video"></video>
-            </div>
-            <div class="miso-system-sidebar">
-              <div class="spatial-stack">
-                <div class="spatial-eyebrow">System reveal</div>
-                <div class="spatial-headline">Spatial Ordering System</div>
-                <div class="spatial-copy">A network of autonomous agents navigating layered architecture. Orders are resolved through position, visibility, routing, and proximity across a compressed vertical city block.</div>
-              </div>
-              <div class="miso-agent-feature">
-                <div class="miso-agent-copy spatial-stack">
-                  <div class="spatial-eyebrow">Agent design</div>
-                  <div class="spatial-headline">Drone Identity &amp; Functions</div>
-                  <div class="spatial-copy">A modular courier connecting orders, architecture, and movement throughout the city. Designed around pickup and delivery, route navigation, status signaling, and interaction with the built environment.</div><div class="miso-function-line">PICKUP + DELIVERY <span>·</span> ROUTING <span>·</span> STATUS SIGNALS <span>·</span> SPATIAL INTERACTION</div>
-                </div>
-                <div class="miso-agent-art">
-                  <img src="./images/SD_Drone_2.png" alt="Midnight Miso modular delivery drone">
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="spatial-section miso-mr-section">
-          <div class="spatial-eyebrow">Interaction study</div>
-          <div class="spatial-headline">Mixed Reality Exploration</div>
-          <div class="spatial-copy">Exploring the boundary between physical and digital interfaces: a delivery drone from Midnight Miso appears within the real workspace. The Unity prototype demonstrates spatial presence, while the diagram proposes gesture-directed delivery to objects on the desk.</div>
-          <div class="miso-mr-pair">
-            <figure class="miso-mr-item">
-              <div class="miso-mr-media"><img src="./images/Diagram_MR_Drone.jpg" alt="Wireframe concept diagram of gesture-directed mixed reality drone delivery at a desk" loading="lazy"></div>
-              <figcaption class="spatial-caption">Physical + digital interfaces / gesture-directed delivery concept</figcaption>
-            </figure>
-            <figure class="miso-mr-item">
-              <div class="miso-mr-media"><video src="./videos/AR_drone_desk.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Mixed reality drone hovering in the physical desk workspace"></video></div>
-              <figcaption class="spatial-caption">Mixed Reality Drone Perspective / Unity animation for Meta Quest</figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="spatial-section">
-          <div class="spatial-eyebrow">Construction</div>
-          <div class="spatial-headline">Materials, signage, and modular architecture</div>
-          <div class="spatial-grid-2">
-            <div class="spatial-media-sm"><img src="./images/SD_Process.png" alt="Process breakdown"></div>
-            <div class="spatial-media-sm"><img src="./images/SD_Process_Models.png" alt="Process models"></div>
-          </div>
-          <div class="spatial-copy">Materials, signage, and modular architecture build atmosphere without losing legibility.</div>
-        </section>
-        <section class="spatial-section">
-          <div class="spatial-eyebrow">World scale</div>
-          <div class="spatial-headline">Drone instances and system density</div>
-          <div class="spatial-media-lg"><img src="./gifs/SD_Drone_Fly.gif" alt="Drone density gif"></div>
-          <div class="spatial-caption miso-swarm-caption">A swarm of idle couriers gathers above Midnight Miso, anticipating the evening rush and the next wave of orders.</div>
-        </section>
-      </div>
-      <div class="detail-close-row"><button class="detail-close" type="button">Close detail</button></div>
-    </div>`,
-
   'Naoko Shrine': `
     <div class="detail-frame">
       <div class="detail-top">
@@ -2939,7 +2869,7 @@ function renderCards(target, cards, clickableDetail = false){
     const isThesis = p.slug === 'thesis';
     const cta = isThesis ? (card.external ? 'View research deck ↗' : 'Learn More') : (card.title === 'About' ? 'Expand' : (card.link ? 'Open project' : (clickableDetail ? (card.title === 'Mixed Reality Prototypes' ? 'View Projects' : 'View Project') : 'Curated preview')));
     const inner = `
-      <article class="card ${clickableDetail ? 'clickable' : ''}" data-card-title="${card.title}">
+      <article class="card ${clickableDetail && !card.link ? 'clickable' : ''}" data-card-title="${card.title}">
         <div class="media">${makeMedia(card)}</div>
         <div class="card-copy">
           <div class="card-title mono">${card.title}</div>
@@ -2999,9 +2929,19 @@ function scrollProjectIntoPlace(){
 }
 
 function openDetail(card){
-  const html = SPATIAL_DETAIL[card.title];
+  if(card.title === 'Reality Labs / Design Research'){
+    const xrCard = PROJECTS[0].cards.find(c => c.title === 'Mixed Reality Prototypes');
+    activeZone = 0;
+    renderProject(0, {openPanel:true, source:'nav'});
+    playHeroSequence(0);
+    hideGlassesForAbout(0);
+    flashHeroFrame();
+    card = xrCard;
+  }
+  const detailTitle = card.title === 'Reality Labs / Design Research' ? 'Mixed Reality Prototypes' : card.title;
+  const html = SPATIAL_DETAIL[detailTitle];
   if(!html) return;
-  const isMixedReality = card.title === 'Mixed Reality Prototypes';
+  const isMixedReality = detailTitle === 'Mixed Reality Prototypes';
   expandCards.style.display = isMixedReality ? 'none' : '';
   detailShell.innerHTML = html;
   detailShell.classList.add('open');
@@ -3040,7 +2980,7 @@ function openDetail(card){
   const _skipLogos = ['About','Campus Obscura','Midnight Miso','Naoko Shrine','To Hell With It','Architecture','Mixed Reality Prototypes'];
   const detailFrame = detailShell.querySelector('.detail-frame');
   const closeRow = detailShell.querySelector('.detail-close-row');
-  if(detailFrame && closeRow && !_skipLogos.includes(card.title)){
+  if(detailFrame && closeRow && !_skipLogos.includes(detailTitle)){
     const logos = document.createElement('div');
     logos.innerHTML = `
       <div style="border-top:1px solid rgba(255,255,255,0.05);margin-top:20px;padding-top:24px;">
@@ -3115,7 +3055,7 @@ function renderProject(index, {openPanel = false, source = 'nav'} = {}){
     expandCards.style.display = 'none';
   } else {
     expandCards.style.display = '';
-    renderCards(expandCards, p.cards, p.slug === 'spatial' || p.slug === 'xr');
+    renderCards(expandCards, p.cards, p.slug === 'spatial' || p.slug === 'xr' || p.slug === 'thesis');
   }
 
   expandCards.classList.remove('single-card', 'single-large', 'research-pair');
@@ -3544,7 +3484,7 @@ window.addEventListener('resize', resizeCanvas);
           item.classList.remove('drop-open');
           fireOpen();
           setTimeout(() => {
-            if(SPATIAL_DETAIL[card.title]) openDetail(card);
+            if(SPATIAL_DETAIL[card.title] || card.title === 'Reality Labs / Design Research') openDetail(card);
             else if(card.link) window.location.href = card.link;
           }, 80);
         });
@@ -3676,7 +3616,7 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
       flashHeroFrame();
       if(project.slug !== 'thesis' && project.slug !== 'about'){
         setTimeout(() => {
-          if(SPATIAL_DETAIL[card.title]) openDetail(card);
+          if(SPATIAL_DETAIL[card.title] || card.title === 'Reality Labs / Design Research') openDetail(card);
           else if(card.link) window.location.href = card.link;
         }, 200);
       }
@@ -3692,7 +3632,7 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
   const row = document.getElementById('spatial-featured-row');
   if(!row) return;
   const project = PROJECTS[1];
-  const orderedTitles = ['Architecture', 'Naoko Shrine', 'Midnight Miso'];
+  const orderedTitles = ['Architecture', 'Naoko Shrine', 'To Hell With It'];
   const picks = orderedTitles
     .map(title => ({project, card: project.cards.find(c => c.title === title)}))
     .filter(({card}) => card);
@@ -3721,7 +3661,7 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
       hideGlassesForAbout(idx);
       flashHeroFrame();
       setTimeout(() => {
-        if(SPATIAL_DETAIL[card.title]) openDetail(card);
+        if(SPATIAL_DETAIL[card.title] || card.title === 'Reality Labs / Design Research') openDetail(card);
         else if(card.link) window.location.href = card.link;
       }, 200);
     };

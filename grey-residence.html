@@ -615,7 +615,16 @@ figure figcaption .fig-caption-text{min-width:0;flex:1 1 auto}
 </script>
 <script>
 (()=>{'use strict';
-const hp=document.createElement('video');hp.preload='metadata';hp.onloadedmetadata=()=>{const v=document.getElementById('heroLoop');v.src='videos/Street_View.mp4?v=pingpong2';document.getElementById('heroStill').style.display='none';v.style.display='block';v.play().catch(()=>{})};hp.src='videos/Street_View.mp4?v=pingpong2';
+const hero=document.getElementById('heroLoop'), heroStill=document.getElementById('heroStill');
+hero.muted=true;hero.defaultMuted=true;hero.playsInline=true;hero.preload='auto';
+hero.style.display='block';hero.style.opacity='0';
+hero.addEventListener('playing',()=>{hero.style.opacity='1';});
+hero.addEventListener('error',()=>{hero.style.opacity='0';});
+function startHero(){if(hero.paused)hero.play().catch(()=>{});}
+hero.addEventListener('canplay',startHero);
+hero.parentElement.addEventListener('click',startHero);
+hero.src='videos/Street_View.mp4?v=mobile41';
+hero.load();startHero();
 const modes={
  sweep:{d:'All seven fins rotate together through a shared range.',f:'videos/Grey_Entry_Full_Sweep.mp4',l:'Sweep',geom:'Seven fins rotate in unison.',effect:'The screen shifts between enclosure and visual permeability.',question:'What should determine the opening angle?'},
  ripple:{d:'A traveling wave of rotation moves along the screen.',f:'videos/Grey_Entry_Wind_Ripple.mp4',l:'Ripple',geom:'A rotation offset travels from fin to fin.',effect:'Staggered openings create shifting bands of light and shade, recalling the dappled rhythm of foliage.',question:'Could weather or daylight conditions guide a responsive pattern of shading?'},

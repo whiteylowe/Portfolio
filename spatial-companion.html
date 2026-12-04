@@ -120,8 +120,8 @@
   .process-step-text { font-size:12px; color:var(--white-mid); font-weight:300; line-height:1.76; }
 
   /* ── LOOP / AI AGENT IMAGE ── */
-  .loop-wrap { width:100%; background:#0a0a0f; overflow:hidden; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:40px; }
-  .loop-wrap img { max-width:640px; width:100%; display:block; }
+  .loop-wrap { width:100%; background:#000; overflow:hidden; border:1px solid var(--border); padding:0; }
+  .loop-wrap img { width:100%; max-width:none; height:auto; display:block; object-fit:contain; }
 
   /* ── PERCEPTUAL PRINCIPLES ── */
   .principles-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
@@ -241,7 +241,7 @@
     .hero,.section,.bottom-nav { padding-left:20px; padding-right:20px; }
     .hero-title { font-size:42px; white-space:normal; }
     .bottom-nav { gap:16px; align-items:flex-start; flex-direction:column; }
-    .loop-wrap { padding:28px; }
+    .loop-wrap { padding:0; }
     .cinematic-closeout { padding-left:20px; padding-right:20px; margin-top:72px; }
     .cinematic-title { font-size:28px; }
     .cinematic-frame { aspect-ratio:4/5; }
@@ -458,7 +458,7 @@
 <div class="section fade-up">
   <div class="section-label">Perception &amp; Response Loop</div>
   <div class="loop-wrap">
-    <img src="./images/X_Companion_Loop.jpg" alt="Perception and response interaction feedback loop" style="max-width:600px;" />
+    <img src="./images/X_Companion_Loop.jpg?v=3" alt="Companion silhouette selection and vision, touch, and voice interaction loop" />
   </div>
 </div>
 
