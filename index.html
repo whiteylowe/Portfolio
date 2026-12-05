@@ -1988,6 +1988,7 @@ html[data-theme=light] .home-logos .brand-collabs :is(img:first-child,img:last-c
 </style>
 <style>
 .health-research-copy{margin-top:4px}
+.health-study-action{margin-top:12px}
 .pool-compare-hint{
   margin:0;
   text-align:center;
@@ -2038,6 +2039,7 @@ html[data-theme=light] .home-logos .brand-collabs :is(img:first-child,img:last-c
   .avocado-intro,.avocado-views,.arch-editorial .avocado-sheets,.arch-editorial .arch-model-feature{grid-template-columns:1fr}
 }
 </style>
+<style>.about-firm-list .practice-project-link{display:inline-flex;align-items:baseline;gap:6px}.about-firm-list .practice-project-link span{color:inherit}</style>
 </head>
 <body>
 <header class="site-header">
@@ -2616,16 +2618,17 @@ const SPATIAL_DETAIL = {
           <div class="about-research-stack">
           <div class="about-research-note about-hover-zone">
             <span class="about-role">Games for Health</span>
-            <div class="about-card-copy"><strong>The GApp Lab, University of Utah</strong><p class="health-research-copy">I contributed interface design to <em>Color Me Healthy</em>, a serious game that helps children receiving cancer treatment report how they feel between clinic visits. Children can use a body map to show where symptoms occur. The app was evaluated in a <a class="about-inline-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11506821/" target="_blank" rel="noopener noreferrer">published usability study with children and parents</a>.</p></div>
+            <div class="about-card-copy"><strong>The GApp Lab, University of Utah</strong><p class="health-research-copy">I contributed interface design to <em>Color Me Healthy</em>, a serious game that helps children receiving cancer treatment report how they feel between clinic visits. Children can use a body map to show where symptoms occur. The app was evaluated with children and parents.</p>
+<div class="health-study-action"><a class="editorial-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11506821/" target="_blank" rel="noopener noreferrer">Read the published usability study <span aria-hidden="true">↗</span></a></div></div>
           </div>
           <div class="about-research-note about-hover-zone">
             <span class="about-role">Architectural Practice</span>
             <div class="about-card-copy">
 <p>My practice spans architectural design and construction documentation, with computational modeling and visualization used to explore design options and communicate how spaces will look and feel.</p>
 <ul class="about-firm-list">
-<li><a class="firm-link" href="https://miamiarchitecturefirm.com/heritage-and-vision/" target="_blank" rel="noopener noreferrer">William Hamilton Arthur Architect, Inc.</a> <span>Miami, FL</span></li>
-<li><a class="firm-link" href="https://www.archnexus.com/" target="_blank" rel="noopener noreferrer">Architectural Nexus</a> <span>Salt Lake City, UT</span></li>
-<li><a class="firm-link" href="https://alfonsoarchitects.com/process/" target="_blank" rel="noopener noreferrer">Alfonso Architects</a> <span>Tampa, FL</span></li>
+<li><a class="firm-link practice-project-link" href="?open=architecture#architecture-grey" data-open-architecture="architecture-grey">William Hamilton Arthur Architect, Inc. <span aria-hidden="true">→</span></a> <span>Miami, FL</span></li>
+<li><a class="firm-link practice-project-link" href="?open=architecture#architecture-draper" data-open-architecture="architecture-draper">Architectural Nexus <span aria-hidden="true">→</span></a> <span>Salt Lake City, UT</span></li>
+<li><a class="firm-link practice-project-link" href="?open=architecture#architecture-museum" data-open-architecture="architecture-museum">Alfonso Architects <span aria-hidden="true">→</span></a> <span>Tampa, FL</span></li>
 <li><strong>IBI Group</strong> <span>Salt Lake City, UT</span></li>
 <li><strong>Ponikvar and Associates</strong> <span>Gainesville, FL</span></li>
 </ul>
@@ -3162,7 +3165,7 @@ function scrollProjectIntoPlace(){
   return smoothScrollToY(targetTop, 900);
 }
 
-function openDetail(card){
+function openDetail(card, {sectionId} = {}){
   if(card.title === 'Reality Labs / Design Research'){
     const xrCard = PROJECTS[0].cards.find(c => c.title === 'Mixed Reality Prototypes');
     activeZone = 0;
@@ -3268,7 +3271,18 @@ function openDetail(card){
     expandCards.style.display = '';
   });
   requestAnimationFrame(() => {
-    scrollProjectIntoPlace();
+    const section = sectionId && document.getElementById(sectionId);
+    if (section && detailShell.contains(section)) {
+      if (_scrollRafId) {
+        cancelAnimationFrame(_scrollRafId);
+        _scrollRafId = null;
+      }
+      section.tabIndex = -1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    } else {
+      scrollProjectIntoPlace();
+    }
   });
 }
 
@@ -3374,12 +3388,14 @@ function renderProject(index, {openPanel = false, source = 'nav'} = {}){
 detailShell.addEventListener('click', (event) => {
   const mrLink = event.target.closest('[data-open-mr-prototypes]');
   const gameLink = event.target.closest('[data-open-thwt-project]');
-  if(!mrLink && !gameLink) return;
+  const architectureLink = event.target.closest('[data-open-architecture]');
+  if(!mrLink && !gameLink && !architectureLink) return;
+  if(architectureLink && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
   event.preventDefault();
   event.stopPropagation();
 
   const projectIndex = mrLink ? 0 : 1;
-  const targetTitle = mrLink ? 'Mixed Reality Prototypes' : 'To Hell With It';
+  const targetTitle = architectureLink ? 'Architecture' : mrLink ? 'Mixed Reality Prototypes' : 'To Hell With It';
   const card = PROJECTS[projectIndex].cards.find(c => c.title === targetTitle);
   if(!card) return;
 
@@ -3390,7 +3406,7 @@ detailShell.addEventListener('click', (event) => {
   hideGlassesForAbout(projectIndex);
   flashHeroFrame();
   // The normal project-card route waits for the newly rendered panel to mount.
-  setTimeout(() => openDetail(card), 200);
+  setTimeout(() => openDetail(card, {sectionId:architectureLink?.dataset.openArchitecture}), 200);
 });
 
 PROJECTS.forEach((project, index) => {
@@ -3959,7 +3975,14 @@ ensureHeroVideos();
 ensureReticle();
 renderProject(0);
 if(['architecture','swarm-theater','computational-architecture'].includes(new URLSearchParams(location.search).get('open'))){
- const idx=PROJECTS.findIndex(p=>p.cards.some(c=>c.title==='Architecture'));if(idx>=0){activeZone=idx;renderProject(idx,{openPanel:true,source:'nav'});openDetail(PROJECTS[idx].cards.find(c=>c.title==='Architecture'));setTimeout(()=>document.getElementById('computational-architecture')?.scrollIntoView({block:'start',behavior:'instant'}),1200);}}
+  const idx = PROJECTS.findIndex(p => p.cards.some(c => c.title === 'Architecture'));
+  if(idx >= 0){
+    const sectionId = location.hash.slice(1) || 'computational-architecture';
+    activeZone = idx;
+    renderProject(idx, {openPanel:true,source:'nav'});
+    openDetail(PROJECTS[idx].cards.find(c => c.title === 'Architecture'), {sectionId});
+  }
+}
 
 bindMaskZones();
 initBoids();
