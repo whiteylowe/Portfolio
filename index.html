@@ -2140,6 +2140,28 @@ html[data-theme=light] .meta-project-intro :is(p,h2,figcaption){color:#343a33}
 .avocado-sheets img{pointer-events:none;cursor:default!important}
 @media(max-width:700px){#computational-architecture .swarm-research-row{grid-template-columns:1fr}#computational-architecture .swarm-research-row .comp-zoom{max-height:320px}}
 </style>
+<style>
+@media (hover: none) and (pointer: coarse) {
+  body, body * { cursor:auto !important; }
+  .hero-wrap { margin-top:0; }
+  #hero-stage { width:100%; pointer-events:none; touch-action:auto; }
+  #swarm-canvas, #hero-mask-overlay, #hero-glasses, #hero-frame,
+  #reticle, .hero-hint, .hero-overlay-copy, #site-nav, #expand-cards { display:none !important; }
+  .hero-tagline { top:auto; bottom:16px; padding:0 12px; }
+  .hero-tagline-line { animation:none !important; opacity:1; filter:none; color:#fff; font-size:12px; text-shadow:0 1px 6px #000; }
+  #nav-row { display:flex; flex-direction:column; width:100%; margin:16px auto; }
+  #nav-row a { display:flex; align-items:center; min-height:44px; padding:10px 8px; border-bottom:1px solid var(--line); font-size:14px; touch-action:manipulation; }
+  #nav-row a:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:2px; }
+  #nav-row .touch-nav-heading { margin:18px 0 4px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); }
+  .panel-anchor { width:100%; }
+  #expand-shell:not(.open) { display:none; }
+  #expand-shell, #detail-shell { animation:none !important; transition:none !important; scroll-margin-top:var(--header-h); }
+}
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:reduce) {
+  #hero-stage *, #detail-shell * { animation:none !important; transition:none !important; }
+  #detail-shell .reveal-block { opacity:1; transform:none; }
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2450,8 +2472,8 @@ const SPATIAL_DETAIL = {
         <div class="detail-hero"><img src="./images/SD_Naoko_Shrine.png" alt="Naoko Shrine volumetrics and lighting"></div>
         <div class="detail-meta">
           <div class="detail-kicker">Spatial Designs / Environment study</div>
-          <div class="detail-title">Naoko Shrine</div><div class="naoko-question"><span>RESEARCH QUESTION</span>How can an environment guide the player through multiple narratives using framing, light, sound, and spatial sequence rather than explicit signage?</div>
-          <div class="detail-copy">Naoko Shrine explores how environmental art, architectural rhythm, and layered atmosphere can guide movement, reveal interaction, and sustain overlapping narrative readings inside a real-time world.</div>
+          <div class="detail-title">Naoko Shrine</div><div class="naoko-question"><span>RESEARCH QUESTION</span>What should a player notice from a distance, and what should they discover up close?</div>
+          <div class="detail-copy">I used lanterns and framed openings to establish a route through the shrine. Closer in, changes in material and contrast help objects and possible interactions stand out.</div>
           <div class="detail-copy" style="color:rgba(100,200,255,.42);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:'DM Mono',monospace">Environment art · Perceptual design · Lighting strategy · Terrain sculpting</div>
         </div>
       </div>
@@ -2533,6 +2555,10 @@ const SPATIAL_DETAIL = {
             <div class="spatial-copy">Composition locked early in grayscale to establish pathing and value hierarchy. Lighting and fog take over the final pass.</div>
           </div>
         </section>
+        <section class="spatial-section">
+          <div class="spatial-eyebrow">Research synthesis</div>
+          <div class="spatial-copy">I used light to draw the eye into the shrine and material changes to reward a closer look. From a distance, a brighter opening suggests where to go. Up close, a shift in surface or detail gives the player a reason to pause and inspect. The design question was how much to reveal at each distance so players could notice a route, discover what was tucked away, and recognize what they might be able to interact with.</div>
+        </section>
       </div>
       <div class="detail-close-row"><button class="detail-close" type="button">Close detail</button></div>
     </div>`,
@@ -2544,9 +2570,9 @@ const SPATIAL_DETAIL = {
           <div class="spatial-media-lg"><img src="./images/SD_THWT_Sintral.jpg" alt="To Hell With It final hero image"></div>
         </section>
         <section class="thwt-editorial" aria-label="Environment design approach">
-          <div class="thwt-editorial-index mono">Environment design · Released 2021</div>
-          <h2 class="thwt-editorial-title">Designing the Unfamiliar</h2>
-          <p class="thwt-editorial-text"><em>To Hell With It</em> moves between ruined industrial spaces and strange, overgrown landscapes. As lead environment artist, I modeled modular architecture in Maya and built environments in Unreal Engine.</p>
+          <div class="thwt-editorial-index mono">Lead Environment Artist · Shipped on Steam</div>
+          <h2 class="thwt-editorial-title">To Hell With It</h2>
+          <p class="thwt-editorial-text">I led environment art on <em>To Hell With It</em>, a team game developed at the University of Utah. I modeled modular architecture in Maya and built environments in Unreal Engine, carrying a consistent visual direction from ruined industrial spaces to overgrown landscapes.</p>
           <p class="thwt-editorial-text">Working with simplified geometry let me concentrate on silhouette, proportion, and atmosphere. Even as the world became more exaggerated and strange, its spaces still needed to be recognizable and navigable.</p>
           <div class="thwt-editorial-keys mono"><span>Environment Art</span><span>Modular Architecture</span><span>Material Authoring</span></div>
         </section>
@@ -3006,6 +3032,8 @@ const SPATIAL_DETAIL = {
 </div>`
 };
 
+const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+const heroReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.getElementById('hero-stage');
 const heroVideos = document.getElementById('hero-videos');
 const heroGlasses = document.getElementById('hero-glasses');
@@ -3021,7 +3049,7 @@ const heroMeta = document.getElementById('hero-meta');
 const expandTitle = document.getElementById('expand-title');
 const expandMeta = document.getElementById('expand-meta');
 const canvas = document.getElementById('swarm-canvas');
-const ctx = canvas.getContext('2d');
+const ctx = isTouch ? null : canvas.getContext('2d');
 
 let current = 0;
 let activeZone = -1;
@@ -3275,6 +3303,7 @@ function easeInOutCubic(t){
 
 let _scrollRafId = null;
 function smoothScrollToY(targetY, duration = 1280){
+  if(isTouch){ window.scrollTo(0, targetY); return Promise.resolve(); }
   if(_scrollRafId){ cancelAnimationFrame(_scrollRafId); _scrollRafId = null; }
   const startY = window.scrollY || window.pageYOffset;
   const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -3419,6 +3448,11 @@ function openDetail(card, {sectionId} = {}){
     detailShell.classList.remove('open');
     detailShell.innerHTML = '';
     expandCards.style.display = '';
+    if(isTouch){
+      expandShell.classList.remove('open');
+      const link = [...navRow.querySelectorAll('a')].find(a=>a.textContent===detailTitle);
+      link?.focus();
+    }
   });
   requestAnimationFrame(() => {
     const section = sectionId && document.getElementById(sectionId);
@@ -3535,6 +3569,27 @@ function renderProject(index, {openPanel = false, source = 'nav'} = {}){
 
 // Open selected case studies from About using the same navigation path as the
 // homepage project cards. Open the detail after XR / Spatial navigation updates.
+function openTouchProject(project, card, sectionId){
+  if(card.link){
+    if(card.external) window.open(card.link, '_blank', 'noopener,noreferrer');
+    else location.href = card.link;
+    return;
+  }
+  if(card.title === 'Reality Labs / Design Research'){
+    project = PROJECTS[0];
+    card = project.cards.find(c => c.title === 'Mixed Reality Prototypes');
+  }
+  if(!card || !SPATIAL_DETAIL[card.title]) return;
+  current = PROJECTS.indexOf(project);
+  expandShell.classList.add('open');
+  openDetail(card, {sectionId});
+  expandCards.style.display = 'none';
+  const target = sectionId && document.getElementById(sectionId);
+  const focusTarget = target || detailShell;
+  focusTarget.tabIndex = -1;
+  focusTarget.focus({preventScroll:true});
+}
+
 function openLinkedCaseStudy(event){
   const mrLink = event.target.closest('[data-open-mr-prototypes]');
   const gameLink = event.target.closest('[data-open-thwt-project]');
@@ -3548,6 +3603,7 @@ function openLinkedCaseStudy(event){
   const targetTitle = architectureLink ? 'Architecture' : mrLink ? 'Mixed Reality Prototypes' : 'To Hell With It';
   const card = PROJECTS[projectIndex].cards.find(c => c.title === targetTitle);
   if(!card) return;
+  if(isTouch){ openTouchProject(PROJECTS[projectIndex], card, architectureLink?.dataset.openArchitecture || mrLink?.dataset.openMrPrototypes); return; }
 
   activeZone = projectIndex;
   playClick(2);
@@ -3561,6 +3617,8 @@ function openLinkedCaseStudy(event){
 detailShell.addEventListener('click', openLinkedCaseStudy);
 document.getElementById('home-meta-link').addEventListener('click', openLinkedCaseStudy);
 
+function setupHeroInput(){
+if(isTouch) return;
 PROJECTS.forEach((project, index) => {
   const btn = document.createElement('button');
   btn.className = 'nav-btn mono'; btn.type = 'button'; btn.textContent = project.name;
@@ -3595,6 +3653,9 @@ stage.addEventListener('click', (e) => {
   ) return;
   if(e.target.closest('#hero-stage')) playClick(1);
 });
+
+}
+setupHeroInput();
 
 function stageRect(){ return stage.getBoundingClientRect(); }
 function resizeCanvas(){ const r=stageRect(); canvas.width=Math.max(1,Math.round(r.width)); canvas.height=Math.max(1,Math.round(r.height)); }
@@ -3822,6 +3883,7 @@ function bindMaskZones(){
 
 // Ambient glint pulser — one zone at a time, 3-6s downtime
 (function glintPulser(){
+  if(isTouch) return;
   const zones = document.querySelectorAll('.mask-zone');
   function pulse(){
     const delay = 3000 + Math.random()*3000;
@@ -3853,6 +3915,8 @@ function spawnClickBracket(cx, cy){
   setTimeout(()=>b.remove(), 1600);
 }
 
+function setupHeroCursor(){
+if(isTouch) return;
 document.addEventListener('click', (e)=>{
   const inMask = e.target.closest && e.target.closest('.mask-zone');
   const inNav = e.target.closest && (e.target.closest('.nav-row') || e.target.closest('.site-nav'));
@@ -3879,10 +3943,13 @@ window.addEventListener('mousemove', (e)=>{
   updateReticle(e);
 }, {passive:true});
 window.addEventListener('resize', resizeCanvas);
+}
+setupHeroCursor();
 
 
 // ── SITE NAV ───────────────────────────────────────────────────
 (function buildSiteNav(){
+  if(isTouch) return;
   const nav = document.getElementById('site-nav');
   if(!nav) return;
   PROJECTS.forEach((project, index) => {
@@ -3994,6 +4061,7 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
       </div>`;
     const triggerCard = e => {
       e.stopPropagation();
+      if(isTouch){ openTouchProject(project, card); return; }
       const idx = PROJECTS.indexOf(project);
       activeZone = idx;
       playClick(2);
@@ -4040,6 +4108,7 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
       </div>`;
     const triggerCard = e => {
       e.stopPropagation();
+      if(isTouch){ openTouchProject(project, card); return; }
       const idx = PROJECTS.indexOf(project);
       activeZone = idx;
       playClick(2);
@@ -4060,9 +4129,51 @@ document.querySelectorAll('.copy-email-btn').forEach((button) => {
 
 
 // ── OPEN PANEL FROM CASE STUDY BACK NAVIGATION ────────────────
-ensureHeroVideos();
-ensureReticle();
-renderProject(0);
+function setupTouchHero(){
+  stage.querySelector('#hero-mask-overlay').inert = true;
+  const video = document.createElement('video');
+  video.className = 'hero-video active';
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.setAttribute('aria-hidden', 'true');
+  video.src = './videos/Hero_Back_Idle.mp4';
+  heroVideos.appendChild(video);
+  const syncMotion = () => {
+    if(heroReducedMotion.matches) video.pause();
+    else video.play().catch(()=>{});
+  };
+  syncMotion();
+  if(heroReducedMotion.addEventListener) heroReducedMotion.addEventListener('change', syncMotion);
+  else if(heroReducedMotion.addListener) heroReducedMotion.addListener(syncMotion);
+  navRow.setAttribute('role', 'navigation');
+  navRow.setAttribute('aria-label', 'Portfolio projects');
+  PROJECTS.forEach(project => {
+    const heading = document.createElement('div');
+    heading.className = 'touch-nav-heading mono';
+    heading.textContent = project.name;
+    navRow.appendChild(heading);
+    project.cards.forEach(card => {
+      const link = document.createElement('a');
+      link.textContent = card.title;
+      link.href = card.link || `?open=${encodeURIComponent(project.slug)}&card=${encodeURIComponent(card.title)}`;
+      if(card.external){ link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      if(!card.link) link.addEventListener('click', event => {
+        if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openTouchProject(project, card);
+      });
+      navRow.appendChild(link);
+    });
+  });
+}
+if(isTouch) setupTouchHero();
+else {
+  ensureHeroVideos();
+  ensureReticle();
+  renderProject(0);
+}
 (function checkOpenIntent(){
   const params = new URLSearchParams(location.search);
   let stored = null;
@@ -4078,6 +4189,12 @@ renderProject(0);
   if(title==='Midnight Miso'){location.replace('signal-lock.html#midnight-miso');return;}
   const idx=PROJECTS.findIndex(p=>p.slug===panel);
   if(idx<0)return;
+  if(isTouch){
+    const project = PROJECTS[idx];
+    const card = project.cards.find(c=>c.title===title) || (!title && project.slug==='about' ? project.cards[0] : null);
+    if(card) requestAnimationFrame(()=>openTouchProject(project, card, sectionId));
+    return;
+  }
   requestAnimationFrame(()=>{
     activeZone=idx;
     renderProject(idx,{openPanel:true,source:'nav'});
@@ -4087,10 +4204,14 @@ renderProject(0);
   });
 })();
 
-bindMaskZones();
-initBoids();
-resizeCanvas();
-animateBoids();
+function startHeroAnimation(){
+  if(isTouch) return;
+  bindMaskZones();
+  initBoids();
+  resizeCanvas();
+  animateBoids();
+}
+startHeroAnimation();
 
 // Each manual selection starts its selected clip from frame zero. The inactive
 // clip pauses; the next clip begins from zero when the visible clip finishes.
