@@ -1454,6 +1454,28 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 #content .miso-delivery-studies .miso-confirmed .miso-confirm-icon{opacity:1}
 #content .miso-study-takeaway{font-size:14px;line-height:1.7}
 @media(max-width:720px){#content .miso-delivery-studies{grid-template-columns:1fr;max-width:360px;gap:46px}}
+</style><style>
+#sl-film-nav{width:min(100%,480px);margin:14px auto 0;display:flex;gap:10px;align-items:center;color:var(--white-mid);font:12px 'DM Mono',monospace}
+#sl-film-nav button{background:none;color:inherit;cursor:pointer;min-height:44px;min-width:44px;border:0;font:inherit}
+#sl-film-nav button:focus-visible,#sl-film-nav input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#sl-film-nav .sl-track{position:relative;flex:1;min-width:0;height:44px;margin:0 8px}
+.sl-track i,.sl-track b{position:absolute;top:21px;left:0;height:2px;pointer-events:none}
+.sl-track i{width:100%;background:currentColor;opacity:.25}
+.sl-track b{width:100%;transform:scaleX(var(--fraction,0));transform-origin:left center;background:var(--cyan)}
+#sl-film-nav .sl-track{cursor:pointer;touch-action:pan-y;user-select:none}
+#sl-film-nav input{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
+#sl-film-nav .sl-track:has(input:focus-visible){outline:1px solid var(--cyan);outline-offset:2px}
+#sl-film-nav .sl-track:after{content:"";position:absolute;top:17px;left:var(--pos,0%);height:10px;width:3px;transform:translateX(-50%);background:var(--cyan);pointer-events:none}
+#content .sl-flight{display:grid;grid-template-columns:minmax(0,56ch) minmax(0,320px);justify-content:center;align-items:center;gap:clamp(22px,4vw,64px)}
+#content .sl-flight video{display:block;width:100%;height:auto;max-width:320px;justify-self:center}
+#content .sl-flight h2{font-size:clamp(22px,2.2vw,30px);font-weight:300;margin:0 0 12px;color:var(--white)}
+#content .sl-flight .section-intro{margin:0}
+@media(max-width:720px){#content .sl-flight{grid-template-columns:minmax(0,1fr)}}
+#sl-film-nav .sl-cue{min-width:16px;width:16px;position:absolute;top:0;transform:translateX(-50%);padding:0}
+.sl-cue:after{content:"";display:block;margin:auto;width:7px;height:7px;border:1px solid currentColor;background:var(--bg,#101417);border-radius:50%}
+#sl-film-nav .sl-cue:hover:after,#sl-film-nav .sl-cue[aria-current]:after{background:var(--cyan);border-color:var(--cyan)}
+#sl-film-nav output{font-variant-numeric:tabular-nums;white-space:nowrap}
+#content .sl-research-close .sl-reflection{max-width:65ch;font-size:clamp(16px,1.4vw,20px);line-height:1.65;color:var(--white-mid);margin:16px 0}
 </style></head>
 <body>
 
@@ -1513,12 +1535,18 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
         <source src="./videos/X_Signal_Lock_1.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="media-caption">Tablet overview / Route planning, spatial selection and task feedback.</p>
+    <div id="sl-film-nav" role="group" aria-label="Tablet film controls">
+<button type="button" class="sl-play" aria-label="Pause film">Ⅱ</button>
+<div class="sl-track"><i></i><b></b><input type="range" min="0" max="37.141" value="0" step="0.01" aria-label="Seek through tablet film">
+<button type="button" class="sl-cue" data-sec="0" style="left:0" title="00:00 · Aerial view" aria-label="Aerial view at 0 seconds"></button>
+<button type="button" class="sl-cue" data-sec="9" style="left:24.23%" title="00:09 · Site map" aria-label="Site map at 9 seconds"></button>
+<button type="button" class="sl-cue" data-sec="27.8" style="left:74.85%" title="00:28 · System initialization" aria-label="System initialization at 28 seconds"></button>
+</div><output aria-live="off">0:00 / 0:37</output></div>
   </div>
 
   <section class="section sl-research-question" aria-label="Research question">
     <div class="sl-question-kicker">Research question</div>
-    <h2>How can a common visual language preserve spatial orientation and intent as interaction moves from a screen into the world?</h2>
+    <h2>What happens to a pin on a map when you reach the building?</h2>
   </section>
 
     <!-- Interaction sequence -->
@@ -1548,6 +1576,15 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
       </div>
     </div>
   </div>
+
+  <section class="section fade-up sl-flight" aria-labelledby="sl-flight-title">
+    <div>
+      <div class="section-label">Gesture study / Concept film</div>
+      <h2 id="sl-flight-title">Beyond arm’s reach</h2>
+      <p class="section-intro">Up close, two hands frame the drone. As it recedes into the trees, the frame follows it. I made this study to explore how a gesture could end while its effect remains visible through the glasses.</p>
+    </div>
+    <video width="320" height="178" muted autoplay loop playsinline controls preload="metadata" aria-label="Flight interface concept. A hand gesture frames a hovering drone, followed by a view through wearable glasses."><source src="./videos/Signal_Drone.mp4" type="video/mp4"></video>
+  </section>
 
     <!-- Interactive studies -->
   <div class="section fade-up" id="prototype-studies">
@@ -1769,9 +1806,10 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
   </div>
 
   <section class="section fade-up sl-research-close" aria-labelledby="sl-end">
-    <div class="sl-question-kicker">The handoff</div>
-    <h2 id="sl-end">Finding the courier is only half the task.</h2>
-    <div class="sl-principles"><div><h3>On the map</h3><p>A marker can identify a building. From the street, the same address might mean a balcony, a stair or a service window.</p></div><div><h3>In the street</h3><p>Motion draws the eye to one courier. Once it has the wearer’s attention, the pulse can stop.</p></div><div><h3>At the threshold</h3><p>The system can suggest a landing place. Only the recipient knows whether the balcony or the stair is within reach.</p></div></div>
+    <div class="sl-question-kicker">The handoff &nbsp; / &nbsp; Spatial precision</div>
+    <h2 id="sl-end">The last few feet of an address</h2>
+    <p class="sl-reflection">On a map, a single point can stand for an entire building. At street level in Midnight Miso, that point opens into a set of decisions. The balcony, the stair and the service window all share an address. Each requires a different approach.</p>
+    <p class="sl-reflection">I started by asking how to keep a target in view. The harder question was when to let the person standing there change it. The courier can find the building. Only the recipient can say which landing is within reach.</p>
   </section>
     <!-- Bottom nav -->
   <div class="case-scroll-top-wrap"><a class="case-scroll-top-btn" href="#top" id="scroll-top-btn" aria-label="Scroll to top"><span class="case-scroll-top-glyph" aria-hidden="true"></span></a></div>
@@ -2119,5 +2157,73 @@ document.querySelectorAll('.miso-delivery-studies .miso-media').forEach((el,i)=>
  refresh();
 });
 })();
-</script></body>
+</script><script>
+(()=>{
+const nav=document.getElementById('sl-film-nav'),v=document.querySelector('#signal-lock-hero-video video');
+if(!nav||!v)return;
+const track=nav.querySelector('.sl-track'),seek=nav.querySelector('input'),toggle=nav.querySelector('.sl-play'),time=nav.querySelector('output'),cues=[...nav.querySelectorAll('.sl-cue')];
+function stamp(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+let drag=null,raf=0,prevTime='',active=-1,priorDuration=0;
+const duration=()=>Number.isFinite(v.duration)&&v.duration>0?v.duration:37.141;
+function paint(){
+ const d=duration(),t=Math.max(0,Math.min(d,drag?drag.t:v.currentTime)),f=t/d;
+ if(d!==priorDuration){
+   seek.max=d; priorDuration=d;
+   cues.forEach(c=>c.style.left=100*Number(c.dataset.sec)/d+'%');
+ }
+ track.style.setProperty('--fraction',f);
+ track.style.setProperty('--pos',100*f+'%');
+ seek.value=t;
+ const label=stamp(t)+' / '+stamp(d);
+ if(label!==prevTime){prevTime=label;time.textContent=label;seek.setAttribute('aria-valuetext',stamp(t)+' of '+stamp(d))}
+ const idx=cues.reduce((i,c,n)=>t>=Number(c.dataset.sec)?n:i,0);
+ if(idx!==active){active=idx;cues.forEach((c,i)=>i===idx?c.setAttribute('aria-current','true'):c.removeAttribute('aria-current'))}
+}
+function frame(){
+ raf=0;paint();
+ if(!v.paused&&!v.ended&&!drag&&!document.hidden)raf=requestAnimationFrame(frame);
+}
+function sync(){
+ cancelAnimationFrame(raf);
+ toggle.textContent=v.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',v.paused?'Play film':'Pause film');
+ frame();
+}
+function play(){v.play().catch(sync)}
+toggle.onclick=()=>v.paused?play():v.pause();
+seek.oninput=()=>{v.currentTime=Number(seek.value);paint()};
+cues.forEach(c=>c.onclick=e=>{if(e.detail===0){v.currentTime=Number(c.dataset.sec);play();paint()}});
+function position(e){
+ const r=track.getBoundingClientRect();
+ return duration()*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+}
+track.onpointerdown=e=>{
+ if(drag||e.button!==0||!e.isPrimary)return;
+ const cue=e.target.closest('.sl-cue');
+ drag={id:e.pointerId,x:e.clientX,wasPlaying:!v.paused,initial:v.currentTime,t:position(e),cue,moved:false};
+ track.setPointerCapture(e.pointerId);v.pause();paint();
+};
+track.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(Math.abs(e.clientX-drag.x)>3)drag.moved=true;
+ if(!drag.moved)return;
+ drag.t=position(e);paint();
+ if(!v.seeking)v.currentTime=drag.t;
+};
+function finish(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const state=drag;drag=null;
+ const cancel=e.type!=='pointerup';
+ const cue=!cancel&&!state.moved&&Math.abs(e.clientX-state.x)<=3&&state.cue;
+ v.currentTime=cancel?state.initial:cue?Number(cue.dataset.sec):position(e);
+ if(state.wasPlaying||cue)play();
+ sync();
+}
+track.onpointerup=track.onpointercancel=track.onlostpointercapture=finish;
+['loadedmetadata','durationchange','play','pause','ended','playing'].forEach(e=>v.addEventListener(e,sync));
+v.addEventListener('seeked',()=>{if(!drag)paint()});
+document.addEventListener('visibilitychange',sync);
+sync();
+})();
+</script>
+</body>
 </html>

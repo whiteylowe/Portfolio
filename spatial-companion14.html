@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<title>Spatial Companion -- Nicholas Lowe</title>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --cyan: rgba(128,198,160,1);
+    --cyan-dim: rgba(128,198,160,0.68);
+    --cyan-faint: rgba(128,198,160,0.20);
+    --white: rgba(255,255,255,0.92);
+    --white-mid: rgba(255,255,255,0.78);
+    --white-dim: rgba(255,255,255,0.5);
+    --muted: rgba(255,255,255,0.50);
+    --bg: #050507;
+    --border: rgba(255,255,255,0.07);
+    --accent: 240, 220, 180;
+    --header-h: 112px;
+    --content-width: min(1320px, calc(100vw - 64px));
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:#fff; font-family:'Inter',sans-serif; min-height:100vh; overflow-x:hidden; cursor:none; }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor { position:fixed; width:6px; height:6px; border-radius:50%; background:rgba(128,198,160,0.92); pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width 0.2s,height 0.2s; }
+  #cursor.hover { width:20px; height:20px; background:transparent; border:1px solid rgba(128,198,160,0.66); }
+  .cursor-trail { position:fixed; width:10px; height:10px; border-radius:50%; background:rgba(128,198,160,0.28); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); box-shadow:0 0 12px rgba(128,198,160,0.16); animation:trailFade 0.55s ease-out forwards; }
+  @keyframes trailFade { 0%{opacity:0.9;transform:translate(-50%,-50%) scale(1);} 100%{opacity:0;transform:translate(-50%,-50%) scale(0.18);} }
+
+  /* ── GRAIN ── */
+  #grain { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; opacity:0.032; mix-blend-mode:screen; z-index:500; }
+
+  /* ── TOP NAV BAR ── */
+  .site-header {
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:50;
+    background:linear-gradient(180deg, rgba(5,5,7,0.98), rgba(5,5,7,0.84) 72%, rgba(5,5,7,0.14));
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .site-header::after {
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(var(--accent),0.22), transparent);
+  }
+  .header-inner {
+    width:var(--content-width); height:100%; margin:0 auto;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  }
+  .brand { justify-self:center; text-align:center; }
+  #name {
+    font-size:22px; line-height:1; letter-spacing:0.28em; text-transform:uppercase; font-weight:400;
+    display:inline-block; position:relative;
+  }
+  #name::after {
+    content:""; position:absolute; left:0; right:0; bottom:-8px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(var(--accent),0.72), transparent);
+  }
+  #name-sub { margin-top:14px; font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(var(--accent),0.78); font-family:'DM Mono',monospace; }
+  .contact { justify-self:end; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+  .contact:hover { color:rgba(var(--accent),0.95); }
+
+  /* ── PAGE SHELL ── */
+  #content { padding:calc(var(--header-h) + 20px) 0 120px; max-width:1320px; margin:0 auto; }
+
+  /* ── HERO ── */
+  .hero { padding:72px 64px 64px; display:grid; grid-template-columns:1fr 400px; gap:80px; align-items:end; border-bottom:1px solid var(--border); }
+  .hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:var(--cyan-dim); margin-bottom:22px; }
+  .hero-title { font-size:56px; letter-spacing:0.06em; text-transform:uppercase; font-weight:300; color:var(--white); line-height:1.0; margin-bottom:16px; white-space:nowrap; }
+  .hero-subtitle { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--cyan); margin-bottom:36px; }
+  .hero-meta-block { margin-bottom:24px; }
+  .hero-meta-label { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.25em; text-transform:uppercase; color:var(--white-dim); margin-bottom:7px; }
+  .hero-meta-text { font-size:13px; color:var(--white-mid); font-weight:300; line-height:1.75; }
+  .tools-strip { display:flex; gap:8px; flex-wrap:wrap; }
+  .tool-tag { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cyan-dim); padding:5px 12px; border:1px solid var(--cyan-faint); }
+
+  /* ── SECTIONS ── */
+  .section { padding:0 64px; margin-bottom:88px; }
+  .section-label { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:0.35em; text-transform:uppercase; color:var(--cyan-dim); margin-bottom:32px; padding-bottom:12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:16px; }
+  .section-label::before { content:''; width:18px; height:1px; background:var(--cyan-dim); }
+
+  /* ── VIDEO / IMAGE WRAPS ── */
+  .video-wrap { width:100%; aspect-ratio:16/9; background:#000; overflow:hidden; border:1px solid var(--border); position:relative; }
+  .video-wrap video,.video-wrap img { width:100%; height:100%; object-fit:contain; display:block; background:#000; }
+
+  /* ── INTRO TEXT ── */
+  .reticle-intro { font-size:14px; color:var(--white-mid); font-weight:300; line-height:1.9; margin-bottom:40px; max-width:820px; }
+
+  /* ── 3-COL PEF GRID ── */
+  .pef-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--border); }
+  .pef-cell { background:var(--bg); padding:36px 32px; }
+  .pef-key { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--cyan); margin-bottom:14px; }
+  .pef-text { font-size:13px; color:var(--white-mid); font-weight:300; line-height:1.8; }
+
+  /* ── GLASSES HALF-FRAME SPLIT ── */
+  .glasses-split { display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch; border:1px solid var(--border); }
+  .glasses-media { overflow:hidden; background:#000; }
+  .glasses-media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .glasses-copy { padding:48px 52px; display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--border); }
+  .glasses-eyebrow { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.3em; text-transform:uppercase; color:var(--cyan-dim); margin-bottom:18px; }
+  .glasses-title { font-size:22px; font-weight:300; color:var(--white); letter-spacing:0.04em; margin-bottom:8px; line-height:1.2; }
+  .glasses-sub { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--cyan); margin-bottom:28px; }
+  .glasses-text { font-size:13px; color:var(--white-mid); font-weight:300; line-height:1.8; margin-bottom:14px; }
+  .glasses-tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+
+  /* ── PROCESS IMAGE ── */
+  .process-wrap { width:100%; background:#000; overflow:hidden; border:1px solid var(--border); }
+  .process-wrap img { width:100%; display:block; }
+
+  /* ── MOTION BREAKDOWN ── */
+  .motion-breakdown-subtitle { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--cyan-dim); margin:-14px 0 24px; }
+  .motion-breakdown-media img { width:100%; height:auto; display:block; }
+
+  /* ── PROCESS 4-STEP STRIP ── */
+  .process-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-top:1px; }
+  .process-step { background:var(--bg); padding:28px 26px; }
+  .process-num { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px; }
+  .process-step-title { font-size:13px; font-weight:400; color:var(--white); margin-bottom:10px; letter-spacing:0.02em; }
+  .process-step-text { font-size:12px; color:var(--white-mid); font-weight:300; line-height:1.76; }
+
+  /* ── LOOP / AI AGENT IMAGE ── */
+  .loop-wrap { width:100%; background:#000; overflow:hidden; border:1px solid var(--border); padding:0; }
+  .loop-wrap img { width:100%; max-width:none; height:auto; display:block; object-fit:contain; }
+
+  /* ── PERCEPTUAL PRINCIPLES ── */
+
+  /* ── BEHAVIORAL STUDIES 3-COL ── */
+  .behavioral-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+  .behavioral-card { background:var(--bg); }
+  .behavioral-media { width:100%; aspect-ratio:1/1; overflow:hidden; background:#000; position:relative; }
+  .behavioral-media video,.behavioral-media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .behavioral-body { padding:24px 22px 30px; }
+  .behavioral-title { font-size:13px; letter-spacing:0.03em; color:var(--white); font-weight:400; margin-bottom:5px; }
+  .behavioral-sub { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:var(--cyan); margin-bottom:13px; }
+  .behavioral-text { font-size:12px; color:var(--white-mid); font-weight:300; line-height:1.72; }
+
+
+
+  /* ── CINEMATIC COMPANION CLOSEUP ── */
+  .cinematic-closeout { padding:0 64px; margin:112px 0 104px; }
+  .cinematic-kicker { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.34em; text-transform:uppercase; color:var(--cyan-dim); margin-bottom:18px; }
+  .companion-synthesis{border-top:1px solid var(--border);padding-top:42px}
+  .companion-synthesis h2{font-size:clamp(23px,3vw,38px);font-weight:300;line-height:1.35;letter-spacing:-.025em;margin:0 0 22px;color:var(--white);text-wrap:balance}
+  .companion-synthesis p{max-width:68ch;font:400 clamp(13px,1.25vw,16px)/1.85 'DM Mono',monospace;color:var(--white-mid);margin:0}
+  .cinematic-title { font-size:34px; font-weight:300; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); line-height:1.1; margin-bottom:14px; max-width:860px; }
+  .cinematic-deck { font-size:14px; font-weight:300; line-height:1.78; color:var(--white-mid); max-width:760px; margin-bottom:32px; }
+  .cinematic-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border:1px solid rgba(255,255,255,0.08); box-shadow:0 34px 100px rgba(0,0,0,0.48); }
+  .cinematic-frame video { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+  .cinematic-frame::before { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,0.14), transparent 38%, rgba(0,0,0,0.28)), radial-gradient(circle at 80% 20%, rgba(128,198,160,0.10), transparent 34%); }
+  .cinematic-frame::after { content:""; position:absolute; left:0; right:0; bottom:0; height:40%; z-index:3; pointer-events:none; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.46)); }
+ .principle-overlay {
+  position:absolute;
+  top:12%;
+  left:50%;
+  right:auto;
+  width:min(760px, calc(100% - 88px));
+  min-height:92px;
+  z-index:4;
+  pointer-events:none;
+  transform:translateX(-50%);
+}
+
+.principle-card {
+  position:absolute;
+  inset:0;
+  width:100%;
+  opacity:0;
+  transform:translateY(10px) scale(0.985);
+  animation:principleFade 16s ease-in-out infinite;
+  text-align:center;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+  .principle-card:nth-child(1) { animation-delay:0s; }
+  .principle-card:nth-child(2) { animation-delay:4s; }
+  .principle-card:nth-child(3) { animation-delay:8s; }
+  .principle-card:nth-child(4) { animation-delay:12s; }
+  .principle-line { font-size:30px; font-weight:300; line-height:1.08; letter-spacing:0.09em; text-transform:uppercase; color:rgba(255,255,255,0.95); text-shadow:0 0 32px rgba(0,0,0,0.92), 0 0 18px rgba(128,198,160,0.10); max-width:760px; }
+  .cinematic-caption { display:grid; grid-template-columns:1fr auto; gap:28px; align-items:start; border:1px solid var(--border); border-top:0; padding:24px 28px; background:rgba(255,255,255,0.018); }
+  .cinematic-caption-main { font-size:13px; line-height:1.75; font-weight:300; color:var(--white-mid); max-width:760px; }
+  .cinematic-caption-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:var(--cyan-dim); white-space:nowrap; padding-top:3px; }
+  @keyframes principleFade {
+    0%, 3% {
+      opacity:0;
+      transform:translateY(12px) scale(0.985);
+      filter:blur(8px);
+    }
+
+    7%, 20% {
+      opacity:1;
+      transform:translateY(0) scale(1);
+      filter:blur(0);
+    }
+
+    28%, 100% {
+      opacity:0;
+      transform:translateY(-10px) scale(1.01);
+      filter:blur(8px);
+    }
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav { padding:48px 64px 92px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .nav-btn { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.64); background:none; border:none; cursor:none; display:flex; align-items:center; gap:8px; transition:color 0.2s; text-decoration:none; }
+  .nav-btn:hover { color:var(--cyan); }
+  .nav-label { font-size:8px; letter-spacing:0.2em; color:rgba(255,255,255,0.46); display:block; margin-bottom:3px; text-align:right; }
+  .nav-btn-left { flex-direction:column; align-items:flex-start; }
+  .nav-label-left { text-align:left; }
+
+  /* ── SCROLL TOP ── */
+  .case-scroll-top-wrap { display:block; height:0; }
+  .case-scroll-top-btn { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); width:24px; height:24px; border:1px solid rgba(128,198,160,0.54); background:rgba(12,24,19,0.9); color:rgba(154,218,179,0.96); display:inline-flex; align-items:center; justify-content:center; border-radius:5px; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.03); transition:color 0.2s,border-color 0.2s,background 0.2s,transform 0.2s; text-decoration:none; cursor:none; z-index:1095; }
+  .case-scroll-top-btn:hover { color:rgba(198,240,213,1); border-color:rgba(152,222,184,0.86); background:rgba(16,31,24,0.96); transform:translateX(-50%) translateY(-1px); }
+  .case-scroll-top-glyph { position:relative; width:0; height:0; color:inherit; }
+  .case-scroll-top-glyph::before,.case-scroll-top-glyph::after { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+  .case-scroll-top-glyph::before { width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:6px solid currentColor; margin-top:-3px; }
+  .case-scroll-top-glyph::after { width:8px; height:1px; background:currentColor; margin-top:4px; opacity:0.82; }
+
+  /* ── DESIGNED BY ── */
+  .designed-by { text-align:center; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.36); padding:8px 20px 54px; }
+
+  /* ── FADE UP ── */
+  .fade-up { opacity:0; transform:translateY(18px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:1100px) {
+    .hero { grid-template-columns:1fr; gap:40px; }
+    .pef-grid,.behavioral-grid,.process-strip { grid-template-columns:1fr; }
+    .glasses-split { grid-template-columns:1fr; }
+    .glasses-media { height:280px; }
+  }
+  @media (max-width:720px) {
+    #ui { padding:16px 20px 0; }
+    #content { padding-top:170px; }
+    .hero,.section,.bottom-nav { padding-left:20px; padding-right:20px; }
+    .hero-title { font-size:42px; white-space:normal; }
+    .bottom-nav { gap:16px; align-items:flex-start; flex-direction:column; }
+    .loop-wrap { padding:0; }
+    .cinematic-closeout { padding-left:20px; padding-right:20px; margin-top:72px; }
+    .cinematic-title { font-size:28px; }
+    .cinematic-frame { aspect-ratio:4/5; }
+    .principle-overlay { top:28px; left:50%; right:auto; width:calc(100% - 48px); transform:translateX(-50%); }
+    .principle-line { font-size:21px; letter-spacing:0.07em; }
+    .cinematic-caption { grid-template-columns:1fr; }
+  }
+
+  :root {
+    --accent: 240, 220, 180;
+    --content-width: min(1320px, calc(100vw - 64px));
+    --header-h: 110px;
+  }
+  .site-header{
+    position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:50;
+    background:linear-gradient(180deg, rgba(2,2,4,0.99) 70%, rgba(2,2,4,0.93));
+    backdrop-filter:blur(2px); border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .site-header::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(var(--accent),0.22), transparent);
+  }
+  .header-inner{
+    width:var(--content-width); height:calc(100% - 40px); margin:0 auto;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:start; padding-top:20px;
+  }
+  .brand-sl{ justify-self:center; text-align:center; display:block; text-decoration:none; color:inherit; }
+  #name{ font-size:22px; line-height:1; letter-spacing:0.28em; text-transform:uppercase; font-weight:400; display:inline-block; position:relative; }
+  #name::after{ content:""; position:absolute; left:0; right:0; bottom:-8px; height:1px; background:linear-gradient(90deg, transparent, rgba(var(--accent),0.72), transparent); }
+  #name-sub{ margin-top:14px; font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(var(--accent),0.78); }
+  .site-nav{ position:absolute; bottom:0; left:0; right:0; height:40px; display:flex; align-items:center; justify-content:center; border-top:1px solid rgba(255,255,255,0.06); }
+  .site-nav-item{ position:relative; display:flex; align-items:center; }
+  .site-nav-sep{ width:1px; height:14px; background:rgba(255,255,255,0.08); flex-shrink:0; }
+  .site-nav-btn{ border:none; background:none; color:rgba(255,255,255,0.38); font-family:'DM Mono',monospace; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; padding:0 48px; height:40px; white-space:nowrap; display:flex; align-items:center; gap:7px; transition:color .18s ease; text-decoration:none; }
+  .site-nav-btn:hover{ color:rgba(255,255,255,0.82); }
+  .site-nav-btn.active{ color:rgba(var(--accent),0.90); }
+  .site-nav-btn.has-drop::after{ content:""; width:0; height:0; border-left:3px solid transparent; border-right:3px solid transparent; border-top:4px solid currentColor; opacity:0.5; transition:transform .18s ease; }
+  .site-nav-item.drop-open .site-nav-btn.has-drop::after{ transform:rotate(180deg); }
+  .site-nav-drop{ position:absolute; top:calc(100% + 2px); left:50%; transform:translateX(-50%) translateY(-6px); min-width:190px; background:rgba(4,4,6,0.98); border:1px solid rgba(255,255,255,0.09); backdrop-filter:blur(20px); padding:6px 0; opacity:0; pointer-events:none; transition:opacity .16s ease, transform .16s ease; z-index:80; }
+  .site-nav-item.drop-open .site-nav-drop{ opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+  .site-nav-drop-item{ display:block; width:100%; padding:9px 18px; border:none; background:none; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.46); text-align:left; white-space:nowrap; text-decoration:none; transition:color .14s ease, background .14s ease; }
+  .site-nav-drop-item:hover{ color:rgba(var(--accent),0.90); background:rgba(255,255,255,0.03); }
+  #content{ padding-top:var(--header-h); }
+  .sl-logo-footer{ width:var(--content-width); margin:0 auto; padding:48px 0; text-align:center; }
+  .sl-logo-footer-label{ font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(255,255,255,0.20); margin-bottom:20px; }
+</style>
+<script>
+try {
+  const saved = localStorage.getItem('portfolio-theme');
+  const legacy = localStorage.getItem('research-reading-theme') || localStorage.getItem('campus-reading-theme');
+  if (saved === 'light' || (!saved && legacy === 'paper')) document.documentElement.dataset.theme = 'light';
+} catch {}
+</script>
+<style>
+.site-header .case-theme-switch{
+  font:400 10px/1.2 'DM Mono',monospace;letter-spacing:.08em;white-space:nowrap;
+  padding:7px 12px;border:1px solid var(--case-theme-accent,#d4ba8e);
+  border-radius:2px;color:var(--case-theme-accent,#d4ba8e);
+  background:rgba(150,119,72,.08);justify-self:end
+}
+.site-header .case-theme-switch:hover{background:rgba(150,119,72,.18)}
+.site-header .case-theme-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f5f3ee;--white:#232823;--white-mid:#434943;--white-dim:#575c53;
+  --muted:#575c53;--border:#d5d0c5;--accent:109,79,35;
+  --case-theme-accent:#735329;
+}
+:root[data-theme=light] body{color:var(--white)}
+:root[data-theme=light] .site-header{color:var(--white);background:#fffdf8;border-bottom-color:var(--border)}
+:root[data-theme=light] .site-header :is(.site-nav,.site-nav-sep){border-color:var(--border)}
+:root[data-theme=light] .site-header .site-nav-sep{background:var(--border)}
+:root[data-theme=light] .site-header #name{color:var(--white)}
+:root[data-theme=light] .site-header #name-sub{color:var(--case-theme-accent)}
+:root[data-theme=light] .site-header :is(.site-nav-btn,.site-nav-drop-item,.contact-link-item,.contact-trigger){color:var(--white-mid)}
+:root[data-theme=light] .site-header :is(.site-nav-btn.active,.site-nav-btn:hover,.site-nav-drop-item:hover,.contact-link-item:hover){color:var(--case-theme-accent);background:#ede8dd}
+:root[data-theme=light] .site-header :is(.site-nav-drop,.contact-dropdown){background:#fffdf8;border-color:var(--border)}
+:root[data-theme=light] .site-header .audio-toggle{color:#286143}
+:root[data-theme=light] .site-header .audio-toggle.is-off{color:#8b4328}
+:root[data-theme=light] :is(.nav-btn,.nav-label,.sl-logo-footer-label,.designed-by){color:var(--white-dim)}
+:root[data-theme=light] :is(.cinematic-caption,.pef-cell,.feature-card,.behavioral-card,.process-step,.proto-card){background:#fffdf8}
+:root[data-theme=light] #cursor{background:var(--cyan)}
+:root[data-theme=light] #cursor.hover{background:transparent;border-color:var(--cyan)}
+.site-header .header-controls:has(.case-theme-switch){margin-top:0}
+@media(max-width:900px){
+  .site-header .header-inner{width:calc(100% - 24px);display:grid;grid-template-columns:minmax(0,1fr);position:relative;padding-top:10px}
+  .site-header :is(.brand,.brand-sl){grid-row:1;grid-column:1;max-width:calc(100% - 154px)}
+  .site-header #name{font-size:clamp(12px,3.4vw,18px);letter-spacing:.12em;white-space:nowrap}
+  .site-header #name-sub{font-size:8px;line-height:1.25;letter-spacing:.065em;margin-top:11px}
+  .site-header .header-controls:has(.case-theme-switch),.site-header .header-inner > .case-theme-switch{display:flex;position:absolute;top:6px;right:0}
+  .site-header .header-controls .contact-trigger{font-size:9px;letter-spacing:.08em}
+  .site-header .case-theme-switch{font-size:9px;padding:5px 7px}
+  .site-header .site-nav-btn{padding-inline:clamp(5px,2vw,18px);font-size:10px;letter-spacing:.07em}
+}
+:root[data-theme=light]{
+  --cyan:#245741;--cyan-dim:#36584a;--cyan-faint:#a9c3b6;
+  --white:#202521;--white-mid:#353b35;--white-dim:#484e45;--muted:#484e45
+}
+:root[data-theme=light] #content :is(.hero-meta-label,.behavioral-sub,.process-num,.cinematic-caption-tag){color:var(--cyan)}
+:root[data-theme=light] #content :is(.hero-meta-text,.process-step-text,.behavioral-text,.cinematic-caption-main){font-weight:400}
+:root[data-theme=light] :is(.video-wrap,.process-wrap,.cinematic-frame){color:#f5f3ee}
+
+</style>
+<style>
+.nl-top{--np:#0a0a0b;--nt:#f4f2ec;--nd:#c1beb8;--ng:#ecd5ab;--nb:#ffffff20;position:sticky;top:0;z-index:1150;background:var(--np);color:var(--nt);border-bottom:1px solid var(--nb)}
+html:is([data-theme=paper],[data-theme=light]) .nl-top{--np:#fffdf8;--nt:#222622;--nd:#474842;--ng:#765528;--nb:#0002}
+.nl-top .nl-in,.nl-top .nl-actions,.nl-top .nl-nav{display:flex;align-items:center;gap:20px}
+.nl-top .nl-in{height:73px;margin:auto;justify-content:space-between;width:min(1440px,calc(100% - 64px))}
+.nl-top .nl-nav{gap:clamp(22px,2.9vw,52px)}
+.nl-top :is(a,button,summary){box-sizing:border-box;display:flex;align-items:center;min-height:44px;font:400 11px/1.4 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--nd);text-decoration:none;border:0;background:none;padding:0;white-space:nowrap}
+.nl-top a.nl-name{font:400 clamp(16px,1.45vw,21px)/1 Inter,Arial,sans-serif;letter-spacing:.17em;color:var(--nt)}
+.nl-top summary{list-style:none;cursor:pointer}
+.nl-top summary::-webkit-details-marker{display:none}
+.nl-nav summary:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 9px}
+.nl-top details{position:relative;margin:0;padding:0;border:none}
+.nl-top .nl-links{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--np);padding:6px;border:1px solid var(--nb);box-shadow:0 12px 24px #0002}
+.nl-top .nl-links a{padding:0 14px;min-width:176px;text-transform:none;letter-spacing:.025em;font-size:13px}
+.nl-top :is(a,button,summary):hover,.nl-top details[open]>summary,.nl-top [aria-current],.nl-top .nl-here{color:var(--ng)}
+.nl-top .nl-here{box-shadow:inset 0 -1px var(--ng)}
+.nl-top .nl-actions .nl-theme{border:1px solid var(--ng);color:var(--ng);text-transform:none;min-height:34px;min-width:106px;padding:7px 12px;justify-content:center;letter-spacing:.08em}
+.nl-actions .nl-links{right:0;left:auto;transform:none}
+.nl-top #audio-toggle{width:32px;justify-content:center}
+.nl-top .silent,.nl-top .is-off .sound{display:none}.nl-top .is-off .silent{display:block}
+.nl-top :focus-visible{outline:1px solid var(--ng);outline-offset:2px}
+body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(28px,4vw,64px)}
+@media(max-width:1040px){
+.nl-top .nl-in{height:auto;width:calc(100% - 28px);flex-wrap:wrap;gap:0;padding-top:6px}
+.nl-top .nl-nav{order:3;flex-basis:100%;justify-content:center;gap:4vw}
+}
+@media(max-width:700px){
+.nl-top .nl-name.nl-name{font-size:clamp(12px,3.55vw,17px);letter-spacing:.09em}
+.nl-top .nl-actions{gap:8px}.nl-top .nl-actions .nl-theme{min-width:0;padding:4px 6px;font-size:10px}
+.nl-top .nl-nav{justify-content:space-between;gap:0}
+.nl-top .nl-nav>details>summary,.nl-top .nl-nav>a,.nl-top .nl-actions summary{letter-spacing:.025em;font-size:clamp(9px,2.45vw,11px)}
+.nl-nav summary:after{margin-left:5px;width:4px;height:4px}
+.nl-top .nl-nav details:first-child .nl-links{left:0;transform:none}
+.nl-top .nl-nav details:nth-child(3) .nl-links{left:auto;right:0;transform:none}
+.nl-top .nl-nav details:nth-child(2) .nl-links{left:0;transform:translateX(-24%)}
+.nl-top .nl-links a{min-width:140px;font-size:12px}
+}
+@media(max-width:365px){.nl-top .nl-actions{gap:3px}.nl-top #audio-toggle{width:24px}.nl-top .nl-name.nl-name{letter-spacing:.04em}}
+</style>
+</head>
+<body>
+
+<header class="nl-top"><div class="nl-in"><a href="index.html" class="nl-name">Nicholas Lowe</a>
+ <nav class="nl-nav" aria-label="Site navigation"><details><summary class="nl-here">XR Systems</summary><div class="nl-links"><a href="signal-lock.html">Signal Lock</a><a href="spatial-companion.html" aria-current="page">Spatial Companion</a><a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary>Research</summary><div class="nl-links"><a href="grey-residence.html">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="index.html?open=digital-twin#digital-twin-architecture">Digital Twin Architecture</a></div></details><a href="index.html?open=about">About</a></nav>
+ <div class="nl-actions"><details><summary>Contact</summary><div class="nl-links"><a href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/whiteylowe" target="_blank" rel="noopener">GitHub</a><a href="mailto:nicklowe3d@gmail.com">Email</a></div></details><button type="button" class="nl-theme" id="case-theme-switch">Paper view</button></div></div></header>
+
+<canvas id="grain"></canvas>
+<div id="cursor"></div>
+
+<main id="content">
+<div id="top"></div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">XR Systems &nbsp;/&nbsp; Wearable AR</div>
+    <h1 class="hero-title">Spatial Companion</h1>
+    <div class="hero-subtitle">Behavior as an interface in wearable AR</div>
+    <div class="tools-strip">
+      <span class="tool-tag">Blender</span>
+      <span class="tool-tag">Procedural Animation</span>
+      <span class="tool-tag">Behavior Studies</span>
+      <span class="tool-tag">XR Prototyping</span>
+      <span class="tool-tag">XREAL</span>
+    </div>
+  </div>
+  <div>
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">Problem</div>
+      <div class="hero-meta-text">How can someone tell what a wearable system is doing between interactions?</div>
+    </div>
+    <div class="hero-meta-block">
+      <div class="hero-meta-label">Focus</div>
+      <div class="hero-meta-text">Spatial anchoring, attention cues, and feedback through motion.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CASE STUDY OVERVIEW + 3-COL
+════════════════════════════════════════════ -->
+<div class="section fade-up" style="margin-bottom:0; padding-bottom:0;">
+  <div class="section-label">Case Study Overview</div>
+  <p class="reticle-intro">Spatial Companion is a wearable AR prototype that stays in the room between interactions. I used it to explore how placement, posture, and timing can communicate when the system is idle, attending, or responding.</p>
+</div>
+<div style="margin-bottom:88px; padding:0 64px;">
+  <div class="pef-grid fade-up">
+    <div class="pef-cell">
+      <div class="pef-key">Design question</div>
+      <div class="pef-text">Which system states need an explicit cue, and which can the wearer read through behavior?</div>
+    </div>
+    <div class="pef-cell">
+      <div class="pef-key">Approach</div>
+      <div class="pef-text">I used a single figure to compare gesture feedback, brief messages, and world-locked movement.</div>
+    </div>
+    <div class="pef-cell">
+      <div class="pef-key">Prototype</div>
+      <div class="pef-text">The figure stays spatially anchored. Motion marks a response, and text appears when the system has something specific to say.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO VIDEO
+════════════════════════════════════════════ -->
+<div class="section fade-up">
+  <div class="section-label">Prototype in use</div>
+  <div class="video-wrap">
+    <video controls autoplay muted loop playsinline preload="metadata">
+      <source src="./videos/X_Spatial_Companion_1.mp4" type="video/mp4">
+      Your browser could not load this video.
+    </video>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     GLASSES HALF-FRAME SPLIT
+════════════════════════════════════════════ -->
+<div class="section fade-up">
+  <div class="section-label">Thumbnail Display</div>
+  <div class="glasses-split">
+  <div class="glasses-media" style="height:auto;">
+  <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:auto;display:block;">
+    <source src="./videos/X_Companion_Glasses.mp4" type="video/mp4">
+  </video>
+</div>
+    <div class="glasses-copy">
+      <div class="glasses-title">Behavior in a small display</div>
+      <p class="glasses-text">A shift in posture can acknowledge a gesture. A brief message can carry details that motion alone leaves ambiguous.</p>
+      <div class="glasses-tools">
+        <span class="tool-tag">Gesture Detection</span>
+        <span class="tool-tag">Notification</span>
+        <span class="tool-tag">Mode Switch</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PROCESS & SYSTEM DESIGN
+════════════════════════════════════════════ -->
+<div style="margin-bottom:88px;">
+  <div class="section" style="margin-bottom:28px;">
+    <div class="section-label">Process &amp; System Design</div>
+  </div>
+  <div style="padding:0 64px;">
+    <div class="process-wrap fade-up">
+      <img src="./images/X_Companion_Process.jpg" alt="Process and System Design diagram" />
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MOTION AS LANGUAGE — ANIMATION BREAKDOWN
+════════════════════════════════════════════ -->
+<div class="section fade-up">
+  <div class="section-label">Motion as Language</div>
+  <div class="motion-breakdown-subtitle">Expressive Animation &middot; Rigging &middot; Procedural Materials</div>
+  <div class="process-wrap motion-breakdown-media">
+    <video autoplay muted loop playsinline preload="metadata" aria-label="Motion vocabulary, Blender animation controls and shader nodes, and companion interface responses" style="width:100%;height:auto;display:block;background:#000;">
+      <source src="./videos/AR_Anim_Break.mp4" type="video/mp4">
+      Your browser could not load this video.
+    </video>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     AI AGENT LOOP IMAGE
+════════════════════════════════════════════ -->
+<div class="section fade-up">
+  <div class="section-label">Perception &amp; Response Loop</div>
+  <div class="loop-wrap">
+    <img src="./images/X_Companion_Loop.jpg?v=3" alt="Companion silhouette selection and vision, touch, and voice interaction loop" />
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BEHAVIORAL STUDIES
+════════════════════════════════════════════ -->
+<div style="margin-bottom:88px;">
+  <div class="section" style="margin-bottom:28px;">
+    <div class="section-label">Behavioral Studies</div>
+  </div>
+  <div style="padding:0 64px;">
+    <div class="behavioral-grid fade-up">
+
+      <!-- 1: Attention Response -->
+      <div class="behavioral-card">
+        <div class="behavioral-media">
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="./videos/X_Companion_Gesture.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="behavioral-body">
+          <div class="behavioral-title">Attention Response</div>
+          <div class="behavioral-sub">Intent Recognition Behavior</div>
+          <div class="behavioral-text">A shift in posture acknowledges the gesture and cues the wearer that the system has responded.</div>
+        </div>
+      </div>
+
+      <!-- 2: Informational Signaling -->
+      <div class="behavioral-card">
+        <div class="behavioral-media" style="background:#000; display:flex; align-items:center; justify-content:center;">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;">
+            <source src="./videos/X_Companion_Joe.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="behavioral-body">
+          <div class="behavioral-title">Informational Signaling</div>
+          <div class="behavioral-sub">Contextual Message Display</div>
+          <div class="behavioral-text">A brief text cue communicates a specific message while the figure remains in view.</div>
+        </div>
+      </div>
+
+      <!-- 3: Spatial Anchoring -->
+      <div class="behavioral-card">
+        <div class="behavioral-media">
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="./videos/X_Companion_Anchor.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="behavioral-body">
+          <div class="behavioral-title">Spatial Anchoring</div>
+          <div class="behavioral-sub">World-Locked Behavior</div>
+          <div class="behavioral-text">The figure moves around a stable point in the room, giving the wearer a consistent place to look back to.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     CINEMATIC COMPANION CLOSEUP
+════════════════════════════════════════════ -->
+<div class="cinematic-closeout fade-up">
+  <div class="cinematic-kicker">Closeup Study / Dynamic AR Behavior</div>
+  <h2 class="cinematic-title">Presence With a Pulse</h2>
+  <p class="cinematic-deck">A close-up of the transition from idle motion to a brief response.</p>
+  <div class="cinematic-frame">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="./videos/Ar_Companion_Closeup.mp4" type="video/mp4">
+      Your browser could not load this video.
+    </video>
+    <div class="principle-overlay" aria-hidden="true">
+      <div class="principle-card">
+        <div class="principle-line">Persistent Companion</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-line">Motion Becomes Signal</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-line">Emotion Becomes Feedback</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-line">Signal Without Clutter</div>
+      </div>
+    </div>
+  </div>
+  <div class="cinematic-caption">
+    <div class="cinematic-caption-main">The close-up isolates the timing of posture, motion, and brief visual cues.</div>
+    <div class="cinematic-caption-tag">10 second loop</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCROLL TOP + FOOTER
+════════════════════════════════════════════ -->
+<section class="section fade-up companion-synthesis" aria-labelledby="companion-takeaway">
+  <div class="section-label">Behavior and attention</div>
+  <h2 id="companion-takeaway">Was that a response, or was it already moving?</h2>
+  <p>A companion can hold its place in the room and still leave a gesture unanswered. A brief pause, then a turn toward the wearer, gives the gesture a visible reply. The next test is to remove the text and see whether the wearer can tell which movement was meant for them.</p>
+</section>
+
+<div class="case-scroll-top-wrap">
+  <a class="case-scroll-top-btn" href="#top" aria-label="Scroll to top">
+    <span class="case-scroll-top-glyph" aria-hidden="true"></span>
+  </a>
+</div>
+
+<div class="designed-by">Designed by Nicholas Lowe</div>
+
+<div class="bottom-nav">
+  <a href="signal-lock.html" class="nav-btn nav-btn-left">
+    <span class="nav-label nav-label-left">Previous</span>
+    &#8592; Signal Lock
+  </a>
+  <a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes" class="nav-btn" style="flex-direction:column;align-items:flex-end;">
+    <span class="nav-label">Next</span>
+    Mixed Reality Prototypes &#8594;
+  </a>
+</div>
+
+
+  <div class="sl-logo-footer">
+    <div class="sl-logo-footer-label mono">Collaborators</div>
+    <img src="./images/Logo_Long_2.jpg" alt="Collaborators" style="width:50%;display:block;margin:0 auto;opacity:0.55;">
+  </div>
+</main>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  const t = document.createElement('div');
+  t.className = 'cursor-trail';
+  t.style.left = e.clientX + 'px';
+  t.style.top = e.clientY + 'px';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 560);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+/* ── GRAIN ── */
+(function() {
+  const c = document.getElementById('grain');
+  const ctx = c.getContext('2d');
+  function draw() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const img = ctx.createImageData(c.width, c.height);
+    for (let i = 0; i < img.data.length; i+=4) {
+      const v = Math.random()*255;
+      img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=255;
+    }
+    ctx.putImageData(img,0,0); setTimeout(draw,80);
+  }
+  draw();
+})();
+
+/* ── PAGE FADE IN ── */
+(function(){
+  const f = document.createElement('div');
+  f.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#050507;z-index:99999;opacity:1;pointer-events:none;transition:opacity 0.45s ease-out;';
+  document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    f.style.opacity='0'; setTimeout(()=>f.remove(),500);
+  }));
+})();
+
+/* ── FADE UP ON SCROLL ── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.transition='opacity 0.6s ease, transform 0.6s ease';
+      e.target.style.opacity='1'; e.target.style.transform='translateY(0)';
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.06});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('case-theme-switch');
+  function apply(light) {
+    root.dataset.theme = light ? 'light' : 'dark';
+    button.textContent = light ? 'Dark view' : 'Paper view';
+    button.setAttribute('aria-pressed', String(light));
+  }
+  apply(root.dataset.theme === 'light');
+  button.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    apply(light);
+    try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+  });
+})();
+</script>
+<script>(()=>{
+ const bar=document.querySelector('.nl-top'),items=Array.from(bar.querySelectorAll('details'));
+ function close(except){items.forEach(d=>{if(d!==except)d.open=false})}
+ items.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d)}));
+ document.addEventListener('click',e=>{if(!bar.contains(e.target)||!e.target.closest('summary'))close()});
+ document.addEventListener('focusin',e=>close(e.target.closest('.nl-top details')));
+ bar.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=items.find(x=>x.open);if(d){close();d.querySelector('summary').focus()}}});
+})();
+</script></body>
+</html>
