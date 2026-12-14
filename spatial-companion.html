@@ -124,12 +124,6 @@
   .loop-wrap img { width:100%; max-width:none; height:auto; display:block; object-fit:contain; }
 
   /* ── PERCEPTUAL PRINCIPLES ── */
-  .principles-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
-  .principles-lead { font-size:15px; color:var(--white); font-weight:300; line-height:1.8; margin-bottom:28px; }
-  .principles-list { list-style:none; display:flex; flex-direction:column; gap:18px; }
-  .principles-list li { font-size:13px; color:var(--white-mid); font-weight:300; line-height:1.72; padding-left:20px; position:relative; }
-  .principles-list li::before { content:'+'; position:absolute; left:0; color:var(--cyan-dim); }
-  .principles-quote { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.1em; line-height:2.0; color:var(--white-mid); border-left:1px solid var(--cyan-faint); padding-left:28px; }
 
   /* ── BEHAVIORAL STUDIES 3-COL ── */
   .behavioral-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
@@ -146,6 +140,9 @@
   /* ── CINEMATIC COMPANION CLOSEUP ── */
   .cinematic-closeout { padding:0 64px; margin:112px 0 104px; }
   .cinematic-kicker { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.34em; text-transform:uppercase; color:var(--cyan-dim); margin-bottom:18px; }
+  .companion-synthesis{border-top:1px solid var(--border);padding-top:42px}
+  .companion-synthesis h2{font-size:clamp(23px,3vw,38px);font-weight:300;line-height:1.35;letter-spacing:-.025em;margin:0 0 22px;color:var(--white);text-wrap:balance}
+  .companion-synthesis p{max-width:68ch;font:400 clamp(13px,1.25vw,16px)/1.85 'DM Mono',monospace;color:var(--white-mid);margin:0}
   .cinematic-title { font-size:34px; font-weight:300; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); line-height:1.1; margin-bottom:14px; max-width:860px; }
   .cinematic-deck { font-size:14px; font-weight:300; line-height:1.78; color:var(--white-mid); max-width:760px; margin-bottom:32px; }
   .cinematic-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border:1px solid rgba(255,255,255,0.08); box-shadow:0 34px 100px rgba(0,0,0,0.48); }
@@ -233,7 +230,6 @@
     .pef-grid,.behavioral-grid,.process-strip { grid-template-columns:1fr; }
     .glasses-split { grid-template-columns:1fr; }
     .glasses-media { height:280px; }
-    .principles-grid { grid-template-columns:1fr; }
   }
   @media (max-width:720px) {
     #ui { padding:16px 20px 0; }
@@ -345,42 +341,51 @@ try {
 :root[data-theme=light] :is(.video-wrap,.process-wrap,.cinematic-frame){color:#f5f3ee}
 
 </style>
+<style>
+.nl-top{--np:#0a0a0b;--nt:#f4f2ec;--nd:#c1beb8;--ng:#ecd5ab;--nb:#ffffff20;position:sticky;top:0;z-index:1150;background:var(--np);color:var(--nt);border-bottom:1px solid var(--nb)}
+html:is([data-theme=paper],[data-theme=light]) .nl-top{--np:#fffdf8;--nt:#222622;--nd:#474842;--ng:#765528;--nb:#0002}
+.nl-top .nl-in,.nl-top .nl-actions,.nl-top .nl-nav{display:flex;align-items:center;gap:20px}
+.nl-top .nl-in{height:73px;margin:auto;justify-content:space-between;width:min(1440px,calc(100% - 64px))}
+.nl-top .nl-nav{gap:clamp(22px,2.9vw,52px)}
+.nl-top :is(a,button,summary){box-sizing:border-box;display:flex;align-items:center;min-height:44px;font:400 11px/1.4 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--nd);text-decoration:none;border:0;background:none;padding:0;white-space:nowrap}
+.nl-top a.nl-name{font:400 clamp(16px,1.45vw,21px)/1 Inter,Arial,sans-serif;letter-spacing:.17em;color:var(--nt)}
+.nl-top summary{list-style:none;cursor:pointer}
+.nl-top summary::-webkit-details-marker{display:none}
+.nl-nav summary:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 9px}
+.nl-top details{position:relative;margin:0;padding:0;border:none}
+.nl-top .nl-links{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--np);padding:6px;border:1px solid var(--nb);box-shadow:0 12px 24px #0002}
+.nl-top .nl-links a{padding:0 14px;min-width:176px;text-transform:none;letter-spacing:.025em;font-size:13px}
+.nl-top :is(a,button,summary):hover,.nl-top details[open]>summary,.nl-top [aria-current],.nl-top .nl-here{color:var(--ng)}
+.nl-top .nl-here{box-shadow:inset 0 -1px var(--ng)}
+.nl-top .nl-actions .nl-theme{border:1px solid var(--ng);color:var(--ng);text-transform:none;min-height:34px;min-width:106px;padding:7px 12px;justify-content:center;letter-spacing:.08em}
+.nl-actions .nl-links{right:0;left:auto;transform:none}
+.nl-top #audio-toggle{width:32px;justify-content:center}
+.nl-top .silent,.nl-top .is-off .sound{display:none}.nl-top .is-off .silent{display:block}
+.nl-top :focus-visible{outline:1px solid var(--ng);outline-offset:2px}
+body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(28px,4vw,64px)}
+@media(max-width:1040px){
+.nl-top .nl-in{height:auto;width:calc(100% - 28px);flex-wrap:wrap;gap:0;padding-top:6px}
+.nl-top .nl-nav{order:3;flex-basis:100%;justify-content:center;gap:4vw}
+}
+@media(max-width:700px){
+.nl-top .nl-name.nl-name{font-size:clamp(12px,3.55vw,17px);letter-spacing:.09em}
+.nl-top .nl-actions{gap:8px}.nl-top .nl-actions .nl-theme{min-width:0;padding:4px 6px;font-size:10px}
+.nl-top .nl-nav{justify-content:space-between;gap:0}
+.nl-top .nl-nav>details>summary,.nl-top .nl-nav>a,.nl-top .nl-actions summary{letter-spacing:.025em;font-size:clamp(9px,2.45vw,11px)}
+.nl-nav summary:after{margin-left:5px;width:4px;height:4px}
+.nl-top .nl-nav details:first-child .nl-links{left:0;transform:none}
+.nl-top .nl-nav details:nth-child(3) .nl-links{left:auto;right:0;transform:none}
+.nl-top .nl-nav details:nth-child(2) .nl-links{left:0;transform:translateX(-24%)}
+.nl-top .nl-links a{min-width:140px;font-size:12px}
+}
+@media(max-width:365px){.nl-top .nl-actions{gap:3px}.nl-top #audio-toggle{width:24px}.nl-top .nl-name.nl-name{letter-spacing:.04em}}
+</style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div></div>
-    <a href="index.html" class="brand-sl">
-      <div id="name">Nicholas Lowe</div>
-      <div id="name-sub" class="mono">Design Technologist • XR Systems • Interactive Architecture</div>
-    </a>
-    <button id="case-theme-switch" class="case-theme-switch mono" type="button" aria-pressed="false">Paper view</button>
-  </div>
-  <nav class="site-nav">
-    <div class="site-nav-item">
-      <a class="site-nav-btn mono has-drop" href="index.html?open=xr">XR Systems</a>
-      <div class="site-nav-drop">
-        <a class="site-nav-drop-item mono" href="signal-lock.html">Signal Lock</a>
-        <a class="site-nav-drop-item mono" href="spatial-companion.html">Spatial Companion</a>
-        <a class="site-nav-drop-item mono" href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a>
-      </div>
-    </div>
-    <div class="site-nav-sep"></div>
-    <div class="site-nav-item">
-      <a class="site-nav-btn mono has-drop" href="index.html?open=spatial">Spatial Designs</a>
-      <div class="site-nav-drop">
-        <a class="site-nav-drop-item mono" href="index.html?open=spatial&card=Architecture">Architecture</a>
-        <a class="site-nav-drop-item mono" href="index.html?open=spatial&card=To+Hell+With+It">To Hell With It</a>
-        <a class="site-nav-drop-item mono" href="index.html?open=spatial&card=Naoko+Shrine">Naoko Shrine</a>
-      </div>
-    </div>
-    <div class="site-nav-sep"></div>
-    <a class="site-nav-btn mono" href="index.html?open=thesis">Research</a>
-    <div class="site-nav-sep"></div>
-    <a class="site-nav-btn mono" href="index.html?open=about">About</a>
-  </nav>
-</header>
+<header class="nl-top"><div class="nl-in"><a href="index.html" class="nl-name">Nicholas Lowe</a>
+ <nav class="nl-nav" aria-label="Site navigation"><details><summary class="nl-here">XR Systems</summary><div class="nl-links"><a href="signal-lock.html">Signal Lock</a><a href="spatial-companion.html" aria-current="page">Spatial Companion</a><a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary>Research</summary><div class="nl-links"><a href="grey-residence.html">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="index.html?open=digital-twin#digital-twin-architecture">Digital Twin Architecture</a></div></details><a href="index.html?open=about">About</a></nav>
+ <div class="nl-actions"><details><summary>Contact</summary><div class="nl-links"><a href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/whiteylowe" target="_blank" rel="noopener">GitHub</a><a href="mailto:nicklowe3d@gmail.com">Email</a></div></details><button type="button" class="nl-theme" id="case-theme-switch">Paper view</button></div></div></header>
 
 <canvas id="grain"></canvas>
 <div id="cursor"></div>
@@ -393,9 +398,9 @@ try {
 ════════════════════════════════════════════ -->
 <div class="hero">
   <div>
-    <div class="hero-eyebrow">XR Systems &nbsp;/&nbsp; Ambient AR Entity</div>
+    <div class="hero-eyebrow">XR Systems &nbsp;/&nbsp; Wearable AR</div>
     <h1 class="hero-title">Spatial Companion</h1>
-    <div class="hero-subtitle">Persistent Presence Interface Study</div>
+    <div class="hero-subtitle">Behavior as an interface in wearable AR</div>
     <div class="tools-strip">
       <span class="tool-tag">Blender</span>
       <span class="tool-tag">Procedural Animation</span>
@@ -407,11 +412,11 @@ try {
   <div>
     <div class="hero-meta-block">
       <div class="hero-meta-label">Problem</div>
-      <div class="hero-meta-text">Most AR interfaces appear on demand. Efficient, but lacking continuity, presence, and readability over time.</div>
+      <div class="hero-meta-text">How can someone tell what a wearable system is doing between interactions?</div>
     </div>
     <div class="hero-meta-block">
       <div class="hero-meta-label">Focus</div>
-      <div class="hero-meta-text">Presence modeling, attention signaling, and stable interaction in lightweight AR.</div>
+      <div class="hero-meta-text">Spatial anchoring, attention cues, and feedback through motion.</div>
     </div>
   </div>
 </div>
@@ -421,21 +426,21 @@ try {
 ════════════════════════════════════════════ -->
 <div class="section fade-up" style="margin-bottom:0; padding-bottom:0;">
   <div class="section-label">Case Study Overview</div>
-  <p class="reticle-intro">Spatial Companion explores an alternative to utility-driven AR. Instead of appearing on demand, the system exists as a persistent presence. Interaction is driven through motion, behavior, and attention, not interface density.</p>
+  <p class="reticle-intro">Spatial Companion is a wearable AR prototype that stays in the room between interactions. I used it to explore how placement, posture, and timing can communicate when the system is idle, attending, or responding.</p>
 </div>
 <div style="margin-bottom:88px; padding:0 64px;">
   <div class="pef-grid fade-up">
     <div class="pef-cell">
-      <div class="pef-key">Problem</div>
-      <div class="pef-text">AR systems are optimized for quick access, not long-term presence. Entities appear and disappear, limiting continuity and emotional readability.</div>
+      <div class="pef-key">Design question</div>
+      <div class="pef-text">Which system states need an explicit cue, and which can the wearer read through behavior?</div>
     </div>
     <div class="pef-cell">
       <div class="pef-key">Approach</div>
-      <div class="pef-text">A stylized companion acts as the interface. Motion, state changes, and placement become the communication layer. Behavior replaces UI elements.</div>
+      <div class="pef-text">I used a single figure to compare gesture feedback, brief messages, and world-locked movement.</div>
     </div>
     <div class="pef-cell">
-      <div class="pef-key">Outcome</div>
-      <div class="pef-text">A system where presence carries meaning. Stability, timing, and motion create a readable interaction model without overlays.</div>
+      <div class="pef-key">Prototype</div>
+      <div class="pef-text">The figure stays spatially anchored. Motion marks a response, and text appears when the system has something specific to say.</div>
     </div>
   </div>
 </div>
@@ -444,7 +449,7 @@ try {
      HERO VIDEO
 ════════════════════════════════════════════ -->
 <div class="section fade-up">
-  <div class="section-label">Hero Video</div>
+  <div class="section-label">Prototype in use</div>
   <div class="video-wrap">
     <video controls autoplay muted loop playsinline preload="metadata">
       <source src="./videos/X_Spatial_Companion_1.mp4" type="video/mp4">
@@ -465,11 +470,8 @@ try {
   </video>
 </div>
     <div class="glasses-copy">
-      <div class="glasses-eyebrow">Ambient AR Entity</div>
-      <div class="glasses-title">A Spatial Companion</div>
-      <div class="glasses-sub">Persistent Presence Interface</div>
-      <p class="glasses-text">Spatial AI systems must communicate state, intent, and presence while minimizing perceptual and cognitive load.</p>
-      <p class="glasses-text">The companion functions as a continuous perceptual participant, communicating through motion, attention cues, and behavioral continuity.</p>
+      <div class="glasses-title">Behavior in a small display</div>
+      <p class="glasses-text">A shift in posture can acknowledge a gesture. A brief message can carry details that motion alone leaves ambiguous.</p>
       <div class="glasses-tools">
         <span class="tool-tag">Gesture Detection</span>
         <span class="tool-tag">Notification</span>
@@ -519,26 +521,6 @@ try {
 </div>
 
 <!-- ══════════════════════════════════════════
-     PERCEPTUAL INTERFACE PRINCIPLES
-════════════════════════════════════════════ -->
-<div class="section fade-up">
-  <div class="section-label">Perceptual Interface Principles</div>
-  <div class="principles-grid">
-    <div>
-      <p class="principles-lead">Clarity emerges from stability, timing, and behavioral hierarchy rather than visual density.</p>
-      <ul class="principles-list">
-        <li>Motion relationships guide attention without relying on persistent interface graphics.</li>
-        <li>Presence requires continuity across idle, active, and transitional states.</li>
-        <li>In lightweight AR, the environment is part of the interface grammar.</li>
-      </ul>
-    </div>
-    <div class="principles-quote">
-      The companion is not a mascot layered onto space. It is a probe into how interface behavior can feel embodied, ambient, and emotionally legible within a shared physical environment.
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
      BEHAVIORAL STUDIES
 ════════════════════════════════════════════ -->
 <div style="margin-bottom:88px;">
@@ -558,7 +540,7 @@ try {
         <div class="behavioral-body">
           <div class="behavioral-title">Attention Response</div>
           <div class="behavioral-sub">Intent Recognition Behavior</div>
-          <div class="behavioral-text">Companion posture and motion reflect perceived user intent, reinforcing gesture recognition through subtle behavioral confirmation.</div>
+          <div class="behavioral-text">A shift in posture acknowledges the gesture and cues the wearer that the system has responded.</div>
         </div>
       </div>
 
@@ -572,7 +554,7 @@ try {
         <div class="behavioral-body">
           <div class="behavioral-title">Informational Signaling</div>
           <div class="behavioral-sub">Contextual Message Display</div>
-          <div class="behavioral-text">Semantic cues appear transiently, communicating system state without disrupting perceptual continuity.</div>
+          <div class="behavioral-text">A brief text cue communicates a specific message while the figure remains in view.</div>
         </div>
       </div>
 
@@ -586,7 +568,7 @@ try {
         <div class="behavioral-body">
           <div class="behavioral-title">Spatial Anchoring</div>
           <div class="behavioral-sub">World-Locked Behavior</div>
-          <div class="behavioral-text">Companion motion remains spatially stable, reinforcing continuity between entity behavior and environmental context.</div>
+          <div class="behavioral-text">The figure moves around a stable point in the room, giving the wearer a consistent place to look back to.</div>
         </div>
       </div>
 
@@ -601,7 +583,7 @@ try {
 <div class="cinematic-closeout fade-up">
   <div class="cinematic-kicker">Closeup Study / Dynamic AR Behavior</div>
   <h2 class="cinematic-title">Presence With a Pulse</h2>
-  <p class="cinematic-deck">A close study of presence, motion, and transient AR behavior.</p>
+  <p class="cinematic-deck">A close-up of the transition from idle motion to a brief response.</p>
   <div class="cinematic-frame">
     <video autoplay muted loop playsinline preload="metadata">
       <source src="./videos/Ar_Companion_Closeup.mp4" type="video/mp4">
@@ -623,7 +605,7 @@ try {
     </div>
   </div>
   <div class="cinematic-caption">
-    <div class="cinematic-caption-main">Persistent presence creates continuity. Transient effects carry status, confirmation, and emotional tone.</div>
+    <div class="cinematic-caption-main">The close-up isolates the timing of posture, motion, and brief visual cues.</div>
     <div class="cinematic-caption-tag">10 second loop</div>
   </div>
 </div>
@@ -631,6 +613,12 @@ try {
 <!-- ══════════════════════════════════════════
      SCROLL TOP + FOOTER
 ════════════════════════════════════════════ -->
+<section class="section fade-up companion-synthesis" aria-labelledby="companion-takeaway">
+  <div class="section-label">Behavior and attention</div>
+  <h2 id="companion-takeaway">Was that a response, or was it already moving?</h2>
+  <p>A companion can hold its place in the room and still leave a gesture unanswered. A brief pause, then a turn toward the wearer, gives the gesture a visible reply. The next test is to remove the text and see whether the wearer can tell which movement was meant for them.</p>
+</section>
+
 <div class="case-scroll-top-wrap">
   <a class="case-scroll-top-btn" href="#top" aria-label="Scroll to top">
     <span class="case-scroll-top-glyph" aria-hidden="true"></span>
@@ -714,21 +702,7 @@ const obs = new IntersectionObserver(entries=>{
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
 </script>
 
-<script>
-document.querySelectorAll('.site-nav-btn.has-drop').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault(); e.stopPropagation();
-    const item = btn.closest('.site-nav-item');
-    const wasOpen = item.classList.contains('drop-open');
-    document.querySelectorAll('.site-nav-item.drop-open').forEach(el => el.classList.remove('drop-open'));
-    if(!wasOpen) item.classList.add('drop-open');
-    else window.location.href = btn.getAttribute('href');
-  });
-});
-document.addEventListener('click', () => {
-  document.querySelectorAll('.site-nav-item.drop-open').forEach(el => el.classList.remove('drop-open'));
-});
-</script>
+
 <script>
 (() => {
   const root = document.documentElement;
@@ -746,5 +720,13 @@ document.addEventListener('click', () => {
   });
 })();
 </script>
-</body>
+<script>(()=>{
+ const bar=document.querySelector('.nl-top'),items=Array.from(bar.querySelectorAll('details'));
+ function close(except){items.forEach(d=>{if(d!==except)d.open=false})}
+ items.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d)}));
+ document.addEventListener('click',e=>{if(!bar.contains(e.target)||!e.target.closest('summary'))close()});
+ document.addEventListener('focusin',e=>close(e.target.closest('.nl-top details')));
+ bar.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=items.find(x=>x.open);if(d){close();d.querySelector('summary').focus()}}});
+})();
+</script></body>
 </html>

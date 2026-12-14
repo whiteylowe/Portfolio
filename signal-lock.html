@@ -1401,51 +1401,66 @@ try {
 :root[data-theme=light] #content :is(.sequence-number span,.sequence-note,.prototype-status-muted,.evidence-panel:last-child .evidence-kicker){color:var(--white-mid)}
 
 </style>
-</head>
+<style>
+.nl-top{--np:#0a0a0b;--nt:#f4f2ec;--nd:#c1beb8;--ng:#ecd5ab;--nb:#ffffff20;position:sticky;top:0;z-index:1150;background:var(--np);color:var(--nt);border-bottom:1px solid var(--nb)}
+html:is([data-theme=paper],[data-theme=light]) .nl-top{--np:#fffdf8;--nt:#222622;--nd:#474842;--ng:#765528;--nb:#0002}
+.nl-top .nl-in,.nl-top .nl-actions,.nl-top .nl-nav{display:flex;align-items:center;gap:20px}
+.nl-top .nl-in{height:73px;margin:auto;justify-content:space-between;width:min(1440px,calc(100% - 64px))}
+.nl-top .nl-nav{gap:clamp(22px,2.9vw,52px)}
+.nl-top :is(a,button,summary){box-sizing:border-box;display:flex;align-items:center;min-height:44px;font:400 11px/1.4 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--nd);text-decoration:none;border:0;background:none;padding:0;white-space:nowrap}
+.nl-top a.nl-name{font:400 clamp(16px,1.45vw,21px)/1 Inter,Arial,sans-serif;letter-spacing:.17em;color:var(--nt)}
+.nl-top summary{list-style:none;cursor:pointer}
+.nl-top summary::-webkit-details-marker{display:none}
+.nl-nav summary:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 9px}
+.nl-top details{position:relative;margin:0;padding:0;border:none}
+.nl-top .nl-links{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--np);padding:6px;border:1px solid var(--nb);box-shadow:0 12px 24px #0002}
+.nl-top .nl-links a{padding:0 14px;min-width:176px;text-transform:none;letter-spacing:.025em;font-size:13px}
+.nl-top :is(a,button,summary):hover,.nl-top details[open]>summary,.nl-top [aria-current],.nl-top .nl-here{color:var(--ng)}
+.nl-top .nl-here{box-shadow:inset 0 -1px var(--ng)}
+.nl-top .nl-actions .nl-theme{border:1px solid var(--ng);color:var(--ng);text-transform:none;min-height:34px;min-width:106px;padding:7px 12px;justify-content:center;letter-spacing:.08em}
+.nl-actions .nl-links{right:0;left:auto;transform:none}
+.nl-top #audio-toggle{width:32px;justify-content:center}
+.nl-top .silent,.nl-top .is-off .sound{display:none}.nl-top .is-off .silent{display:block}
+.nl-top :focus-visible{outline:1px solid var(--ng);outline-offset:2px}
+body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(28px,4vw,64px)}
+@media(max-width:1040px){
+.nl-top .nl-in{height:auto;width:calc(100% - 28px);flex-wrap:wrap;gap:0;padding-top:6px}
+.nl-top .nl-nav{order:3;flex-basis:100%;justify-content:center;gap:4vw}
+}
+@media(max-width:700px){
+.nl-top .nl-name.nl-name{font-size:clamp(12px,3.55vw,17px);letter-spacing:.09em}
+.nl-top .nl-actions{gap:8px}.nl-top .nl-actions .nl-theme{min-width:0;padding:4px 6px;font-size:10px}
+.nl-top .nl-nav{justify-content:space-between;gap:0}
+.nl-top .nl-nav>details>summary,.nl-top .nl-nav>a,.nl-top .nl-actions summary{letter-spacing:.025em;font-size:clamp(9px,2.45vw,11px)}
+.nl-nav summary:after{margin-left:5px;width:4px;height:4px}
+.nl-top .nl-nav details:first-child .nl-links{left:0;transform:none}
+.nl-top .nl-nav details:nth-child(3) .nl-links{left:auto;right:0;transform:none}
+.nl-top .nl-nav details:nth-child(2) .nl-links{left:0;transform:translateX(-24%)}
+.nl-top .nl-links a{min-width:140px;font-size:12px}
+}
+@media(max-width:365px){.nl-top .nl-actions{gap:3px}.nl-top #audio-toggle{width:24px}.nl-top .nl-name.nl-name{letter-spacing:.04em}}
+</style>
+<style>
+#content .miso-delivery-studies{max-width:1100px;gap:clamp(22px,3.2vw,48px);margin-top:54px}
+#content .miso-delivery-studies .miso-media{position:relative;isolation:isolate;aspect-ratio:9/16;border:0;outline:1px solid var(--border)}
+#content .tracking-layer{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;object-fit:contain}
+#content .miso-delivery-studies .miso-hud-prompt{z-index:3;top:90%;text-shadow:0 1px 4px #001221}
+#content .miso-delivery-studies .miso-hud-label{padding:5px 9px;background:rgba(2,14,24,.73);border-radius:3px;font-size:clamp(10px,1.12vw,14px);letter-spacing:.015em}
+#content .miso-delivery-studies figcaption{margin-top:18px;font-size:14px;line-height:1.65}
+#content .miso-delivery-studies figcaption strong{font:400 clamp(18px,1.5vw,22px)/1.3 Inter,sans-serif;color:var(--white);margin-bottom:9px}
+#content .miso-courier-icon{display:none}
+#content .miso-confirmed .miso-hud-label{visibility:visible}
+#content .miso-delivery-studies .miso-confirm-icon{opacity:0}
+#content .miso-delivery-studies .miso-confirmed .miso-confirm-icon{opacity:1}
+#content .miso-study-takeaway{font-size:14px;line-height:1.7}
+@media(max-width:720px){#content .miso-delivery-studies{grid-template-columns:1fr;max-width:360px;gap:46px}}
+</style></head>
 <body>
 
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-left-controls">
-      <button class="audio-toggle mono" id="audio-toggle" type="button" aria-pressed="true">
-        <span class="audio-dot"></span>
-        <span class="audio-state">Audio On</span>
-      </button>
-    </div>
-    <a href="index.html" class="brand">
-      <div id="name">Nicholas Lowe</div>
-      <div id="name-sub" class="mono">Design Technologist • XR Systems • Interactive Architecture</div>
-    </a>
-    <div class="header-controls" id="header-controls">
-      <div class="contact-menu-wrap" id="contact-menu-wrap">
-        <button class="contact-trigger mono" id="contact-trigger" type="button" aria-expanded="false">Contact</button>
-        <div class="contact-dropdown" id="contact-dropdown">
-          <a class="contact-link-item mono" href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="contact-link-item mono" href="https://github.com/whiteylowe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="contact-link-item mono" href="mailto:nicklowe3d@gmail.com">Email</a>
-          <div class="pw-row" id="pw-row" hidden>
-            <span class="pw-label mono">Password Protected</span>
-            <input id="pw-input" class="pw-input mono" type="password" placeholder="Password" maxlength="24" />
-            <button class="pw-lock" id="pw-lock" type="button" aria-label="Locked">
-              <span class="pw-lock-icon"></span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <button id="case-theme-switch" class="case-theme-switch mono" type="button" aria-pressed="false">Paper view</button>
-    </div>
-  </div>
-  <nav class="site-nav" id="site-nav" aria-label="Site navigation">
-  <div class="site-nav-item"><a class="site-nav-btn mono has-drop active" href="index.html">XR Systems</a></div>
-  <div class="site-nav-sep"></div>
-  <div class="site-nav-item"><a class="site-nav-btn mono has-drop" href="index.html">Spatial Designs</a></div>
-  <div class="site-nav-sep"></div>
-  <div class="site-nav-item"><a class="site-nav-btn mono has-drop" href="index.html">Research</a></div>
-  <div class="site-nav-sep"></div>
-  <div class="site-nav-item"><a class="site-nav-btn mono" href="index.html">About</a></div>
-</nav>
-</header>
+<header class="nl-top"><div class="nl-in"><a href="index.html" class="nl-name">Nicholas Lowe</a>
+ <nav class="nl-nav" aria-label="Site navigation"><details><summary class="nl-here">XR Systems</summary><div class="nl-links"><a href="signal-lock.html" aria-current="page">Signal Lock</a><a href="spatial-companion.html">Spatial Companion</a><a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary>Research</summary><div class="nl-links"><a href="grey-residence.html">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="index.html?open=digital-twin#digital-twin-architecture">Digital Twin Architecture</a></div></details><a href="index.html?open=about">About</a></nav>
+ <div class="nl-actions"><button id="audio-toggle" aria-label="Audio" type="button" aria-pressed="false"><svg class="speaker" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><details><summary>Contact</summary><div class="nl-links"><a href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/whiteylowe" target="_blank" rel="noopener">GitHub</a><a href="mailto:nicklowe3d@gmail.com">Email</a></div></details><button type="button" class="nl-theme" id="case-theme-switch">Paper view</button></div></div></header>
 
 
 
@@ -1470,6 +1485,7 @@ try {
       <h1 class="hero-title">Signal<br>Lock</h1>
       <div class="hero-subtitle">Spatial targeting across tablet and wearable AR</div>
       <div class="tools-strip">
+        <span class="tool-tag">Unreal Engine</span>
         <span class="tool-tag">JavaScript + Canvas</span>
         <span class="tool-tag">Interactive UI</span>
         <span class="tool-tag">Motion Design</span>
@@ -1708,14 +1724,14 @@ try {
           </video>
           <div class="miso-hud-prompt">
             <svg class="miso-hud-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6"/><path class="miso-chevron" d="m4.5 6.3 3.5 3 3.5-3"/></svg>
-            <span class="miso-hud-label">Select delivery location</span>
+            <span class="miso-hud-label">Where should I deliver?</span>
           </div>
         </div>
-        <figcaption><strong>Choose the drop-off</strong>As the courier scans for suitable drop-off points, the glasses prompt the recipient to choose where the order should go.</figcaption>
+        <figcaption><strong>Choose the drop-off</strong>The reticle settles on the approaching courier. The question mark leaves the choice of landing spot with the recipient.</figcaption>
       </figure>
       <figure>
         <div class="miso-media">
-          <video autoplay muted loop playsinline preload="metadata" aria-label="Yellow markers pick out drones against the restaurant facade.">
+          <video autoplay muted loop playsinline preload="metadata" aria-label="A green marker distinguishes one courier among yellow markers at the restaurant.">
             <source src="./videos/Miso_Read_Air_Traffic_Green.mp4" type="video/mp4">
           </video>
           <div class="miso-hud-prompt miso-courier-prompt">
@@ -1723,7 +1739,7 @@ try {
             <span class="miso-hud-label">Courier in view</span>
           </div>
         </div>
-        <figcaption><strong>Find the courier in the crowd</strong>Markers give the wearer a way to pick out couriers amid overlapping drones, signs and architectural details.</figcaption>
+        <figcaption><strong>Courier in view</strong>Three pairs of pulses pick out the green marker as the drones cross paths. Then the cue falls silent.</figcaption>
       </figure>
       <figure>
         <div class="miso-media">
@@ -1735,19 +1751,13 @@ try {
             <span class="miso-hud-label">Midnight Miso ahead</span>
           </div>
         </div>
-        <figcaption><strong>Read the approach</strong>As the restaurant comes into view, route lines make nearby drone activity visible around the destination.</figcaption>
+        <figcaption><strong>Midnight Miso ahead</strong>A scan follows the lettering on the façade. The name above the counter confirms the destination.</figcaption>
       </figure>
     </div>
-    <p class="section-intro miso-study-takeaway">Midnight Miso asks how much guidance a wearer needs to direct a courier. I explored three moments where that guidance changes: choosing a handoff point, picking out the courier against a busy facade, and recognizing when the destination has been reached. Building the prototype showed me where autonomy still needs human input. The courier can identify possible drop-offs, but the recipient decides which one makes sense. The next test is whether wearers can distinguish those cues at a glance while moving through the scene.</p>
+    <p class="section-intro miso-study-takeaway">Motion studies · Unreal Engine and synchronized interface overlays. The tracks follow these recorded flights.</p>
   </section>
 
-  <div class="section fade-up sl-research-close">
-    <div class="sl-question-kicker">Research synthesis</div>
-    <h2>Preserve intent as the interface changes.</h2>
-    <div class="sl-principles"><div><h3>Frame</h3><p>Establish spatial reference through a consistent visual grammar.</p></div><div><h3>Translate</h3><p>Carry a target and its task between overview and first-person views.</p></div><div><h3>Respond</h3><p>Communicate state through recognizable cues and motion.</p></div></div>
-  </div>
 
-  <!-- Closing visual, preserved -->
   <div class="section fade-up closing-wearable">
     <div class="section-label">Wearable AR / Spatial experience</div>
     <div class="video-wrap">
@@ -1755,9 +1765,14 @@ try {
         <source src="./videos/Ar_Wearables_2.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="closing-note">A change in viewpoint need not interrupt the task. Signal Lock brings spatial reference, intent and feedback into a common interaction language.</p>
+    
   </div>
 
+  <section class="section fade-up sl-research-close" aria-labelledby="sl-end">
+    <div class="sl-question-kicker">The handoff</div>
+    <h2 id="sl-end">Finding the courier is only half the task.</h2>
+    <div class="sl-principles"><div><h3>On the map</h3><p>A marker can identify a building. From the street, the same address might mean a balcony, a stair or a service window.</p></div><div><h3>In the street</h3><p>Motion draws the eye to one courier. Once it has the wearer’s attention, the pulse can stop.</p></div><div><h3>At the threshold</h3><p>The system can suggest a landing place. Only the recipient knows whether the balcony or the stair is within reach.</p></div></div>
+  </section>
     <!-- Bottom nav -->
   <div class="case-scroll-top-wrap"><a class="case-scroll-top-btn" href="#top" id="scroll-top-btn" aria-label="Scroll to top"><span class="case-scroll-top-glyph" aria-hidden="true"></span></a></div>
 
@@ -1996,9 +2011,9 @@ document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
       }
 
       if (!hasCheck || !Number.isFinite(video.duration)) return;
-      const elapsed = time - video.duration * .75;
+      const elapsed = time - (time < 3.85 ? 2.05 : 5.25);
       const duration = Math.min(1.5, video.duration * .20);
-      prompt.classList.toggle('miso-confirmed', elapsed >= 0);
+      prompt.classList.toggle('miso-confirmed', elapsed >= 0 && elapsed < duration);
       prompt.style.setProperty('--miso-check-opacity',
         elapsed < 0 ? 0 : clamp((duration - elapsed) / .32));
       prompt.style.setProperty('--miso-check-offset', reduced ? 0 : 14 * (1 - clamp(elapsed / .18)));
@@ -2020,5 +2035,89 @@ document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
   });
 })();
 </script>
-</body>
+<script>(()=>{
+ const bar=document.querySelector('.nl-top'),items=Array.from(bar.querySelectorAll('details'));
+ function close(except){items.forEach(d=>{if(d!==except)d.open=false})}
+ items.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)close(d)}));
+ document.addEventListener('click',e=>{if(!bar.contains(e.target)||!e.target.closest('summary'))close()});
+ document.addEventListener('focusin',e=>close(e.target.closest('.nl-top details')));
+ bar.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=items.find(x=>x.open);if(d){close();d.querySelector('summary').focus()}}});
+})();
+</script><script>
+// Keyframes measured in the 144 x 256 reference view. Coordinates follow the source edit.
+(()=>{
+const paths=[
+[[90,114],[90,114],[87,114],[81,115],[76,113],[71,111],[66,109],[63,110],[61,112],[55,117],[49,120],[42,124],[36,127],[34,128]],
+[[62,144],[71,139],[83,129],[94,118],[102,107],[106,92],[106,75],[102,62],[95,52],[86,45],[70,38],[60,34],[49,31],[37,29],[31,30],[28,34],[26,43],[30,54],[38,65],[48,75],[54,84],[60,92],[66,101],[69,110],[70,119]],
+[[83,120,27,9],[78,124,28,10],[74,130,29,10],[73,135,30,11],[74,137,31,11],[71,141,33,11],[65,146,34,11],[62,150,35,12],[56,154,36,12],[55,157,38,12],[52,159,39,12],[48,160,41,13],[44,161,43,13],[43,163,44,14],[39,164,46,14],[41,164,48,14],[42,165,51,15],[45,165,53,15],[46,166,55,16],[49,166,58,16],[51,166,60,17],[55,166,62,17],[57,167,64,18],[59,167,65,18],[61,166,66,19],[62,165,66,19],[63,164,67,19]]
+];
+const limit=x=>Math.min(1,Math.max(0,x)),ease=x=>limit(x)**2*(3-2*limit(x));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.miso-delivery-studies .miso-media').forEach((el,i)=>{
+ const v=el.querySelector('video'),canvas=document.createElement('canvas');
+ canvas.className='tracking-layer';canvas.width=720;canvas.height=1280;canvas.setAttribute('aria-hidden','true');el.append(canvas);
+ const g=canvas.getContext('2d'),p=paths[i];
+ function draw(t){
+  g.setTransform(5,0,0,5,0,0);g.clearRect(0,0,144,256);
+  if(!Number.isFinite(t)||reduce.matches)return;
+  let f=t*(i===0?30000/1001:30);
+  if(i===1&&f>=98)return;
+  const after=i===2&&f>=206;
+  if(after)return;
+  const q=Math.min(p.length-1,f/(i===1?4:8)),a=Math.floor(q);
+  const [x,y,w,h]=p[a].map((z,j)=>z+(p[Math.min(a+1,p.length-1)][j]-z)*(q-a));
+  g.save();g.translate(x,y);g.lineWidth=.69;g.lineJoin='round';g.lineCap='round';
+  g.strokeStyle=i===1?'#c4ffbc':'#94f5ff';g.shadowColor='#071d2c';g.shadowBlur=4;
+  function ring(r,alpha=1,end=Math.PI*2){g.save();g.globalAlpha*=alpha;g.beginPath();g.arc(0,0,r,-Math.PI/2,end-Math.PI/2);g.stroke();g.restore()}
+  function line(...pts){g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(z=>g.lineTo(...z));g.stroke()}
+  function corners(rx,ry,l){for(const dx of [-1,1])for(const dy of [-1,1])line([dx*(rx-l),dy*ry],[dx*rx,dy*ry],[dx*rx,dy*(ry-l)])}
+  if(i===0){
+   g.globalAlpha=ease(t/.32)*ease((3.4-t)/.32);
+   let k=ease((t-.29)/.84),r=26-12*k;
+   for(const d of [-1,1]){line([d*(r+2),0],[d*(r+6),0]);line([0,d*(r+2)],[0,d*(r+6)])}
+   ring(r,.58);ring(r-1.8,1,Math.PI*2*ease((t-.25)/.93));
+   if(t>1.18){const u=limit((t-1.18)/.59);ring(14+u*16,1-u);corners(21,17,4);
+    g.save();g.translate(27,-23);g.fillStyle='rgba(2,17,29,.81)';g.beginPath();g.arc(0,0,6.3,0,7);g.fill();g.stroke();g.fillStyle='#c6f9ff';g.font='bold 8px sans-serif';g.textAlign='center';g.fillText('?',0,2.9);g.restore()}
+  }else if(i===1){
+   g.globalAlpha=ease(t/.14)*ease((3.25-t)/.25);
+   corners(13,15,4);
+   for(const start of [.20,1.24,2.28])for(const lag of [0,.23]){
+    const u=(t-start-lag)/.42;
+    if(u>=0&&u<1){g.lineWidth=1.15-.7*u;ring(12+12*u,1-u)}
+   }
+  }else{
+   g.globalAlpha=ease((t-.32)/.42)*ease((6.83-t)/.30);
+   const u=ease((t-(t < 3.85 ? 0.65 : 3.85))/1.4);
+   g.rotate(.11-.15*ease(t/2.4));corners(w/2+2,h/2+2,Math.min(5,h*.4));
+   g.save();g.globalAlpha*=.32;g.strokeRect(-w/2-2,-h/2-2,w+4,h+4);g.restore();
+   if(u<1){const xx=(u-.5)*w;g.fillStyle='rgba(89,235,255,.19)';g.fillRect(-w/2,-h/2,u*w,h);g.lineWidth=1.05;line([xx,-h/2-1],[xx,h/2+1])}
+   else{g.strokeStyle='#95ffcb';corners(w/2+2,h/2+2,5)}
+  }
+  g.restore();
+ }
+ // Always use the looping media clock, including on a native loop or seek.
+ v.loop=true;
+ let raf=null,last=-1;
+ const disabled=()=>reduce.matches;
+ function sync(){
+  const t=v.currentTime;
+  if(t!==last){last=t;draw(t)}
+  if(!v.paused&&!v.ended&&!disabled()&&raf===null){
+   raf=requestAnimationFrame(()=>{raf=null;sync()});
+  }
+ }
+ function refresh(){last=-1;sync()}
+ for(const event of ['playing','seeking','seeked','loadeddata','pause','timeupdate'])v.addEventListener(event,sync);
+ v.addEventListener('ended',()=>{
+  if(!v.loop)return;
+  v.currentTime=0;
+  v.play().catch(()=>{});
+ });
+ document.addEventListener('visibilitychange',refresh);
+ window.addEventListener('pageshow',refresh);
+ reduce.addEventListener('change',refresh);
+ refresh();
+});
+})();
+</script></body>
 </html>

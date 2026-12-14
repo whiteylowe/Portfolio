@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Obscura | Nicholas Lowe</title><style>body{margin:0;background:#080807;display:grid;min-height:100dvh;place-items:center}main{width:min(100vw,calc((100dvh - 68px)*16/9),1680px)}@media(max-width:740px){main{width:100vw}}</style><style>
+.coDeck,.coDeck *{box-sizing:border-box}
+.coDeck{--ink:#f2efe8;--sub:#c0bab0;--tone:#d5b681;--edge:#373632;--bgc:#0c0c0b;background:var(--bgc);color:var(--ink);font:400 14px/1.4 Inter,Arial,sans-serif;border:1px solid var(--edge);container-type:inline-size;overflow:hidden;width:100%;isolation:isolate}
+.coDeck.light{--ink:#242321;--sub:#544f49;--tone:#805718;--edge:#c9c3bb;--bgc:#f4f1eb}
+.coDeck:fullscreen,.coDeck.expanded{display:grid;align-content:center;justify-items:center;border:0}
+.coDeck.expanded{position:fixed;inset:0;z-index:9999;height:100dvh}
+.coDeck .coSlide{display:grid;grid-template: auto minmax(0,1fr) auto / 32% minmax(0,1fr);gap:1.6cqw 3cqw;padding:2.6cqw 3cqw;width:100%;aspect-ratio:16/9;touch-action:pan-y}
+.coDeck .coTag,.coDeck .coFoot,.coDeck .coLabel{font:400 1.12cqw/1.4 'DM Mono',monospace;letter-spacing:.06em;color:var(--tone);text-transform:uppercase}
+.coDeck .coFoot{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--edge);padding-top:1cqw;color:var(--sub);font-size:.98cqw}
+.coDeck .coText{align-self:center;grid-area:2/1}
+.coDeck .coTitle{font:400 3.55cqw/1.07 Inter,Arial,sans-serif;letter-spacing:-.045em;margin:0;color:var(--ink);text-wrap:balance}
+.coDeck .cover .coTitle{font-size:5.95cqw}
+.coDeck .coCopy{font:400 1.61cqw/1.47 Inter,Arial,sans-serif;color:var(--sub);margin:1.7cqw 0 0;max-width:none}
+.coDeck .cover .coCopy{font-size:2.04cqw}
+.coDeck .coArt{grid-area:1/2/3/3;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.75cqw;min-height:0;min-width:0}
+.coDeck .coLabel{font-size:.99cqw;text-transform:none;letter-spacing:.01em;color:var(--sub)}
+.coDeck .coVisual{display:flex;align-items:stretch;gap:.7cqw;overflow:hidden;min-height:0}
+.coDeck button,.coDeck select,.coStudy button{cursor:pointer;background:transparent;color:inherit;border:1px solid var(--edge);border-radius:4px;font:inherit;min-width:0}
+.coDeck .coImg{position:relative;flex:1;padding:0;border:0;border-radius:0;overflow:hidden;cursor:zoom-in}
+.coDeck .coImg img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+.coDeck .wide .coImg img{object-fit:cover}
+.coDeck .cover .coImg img{object-position:29% center}
+.coDeck .coImg:after{content:'↗';position:absolute;right:7px;bottom:7px;background:#0009;color:white;padding:2px 7px;font-size:14px;opacity:0}
+.coDeck .coImg:hover:after,.coDeck .coImg:focus-visible:after{opacity:1}
+.coDeck .coBar{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px;border-top:1px solid var(--edge);font-size:12px}
+.coBar>div{display:flex;align-items:center;gap:6px;min-width:0}
+.coBar>div:last-child{justify-content:flex-end}
+.coBar select,.coBar button{padding:7px;min-height:38px;background:var(--bgc)}
+.coBar select{max-width:72%;width:180px}
+.coBar .coArrows{justify-content:center;gap:8px}
+.coBar .coArrows button{width:clamp(80px,11cqw,132px);height:44px;display:grid;place-items:center}
+.coArrows svg{width:32px;height:15px;stroke:currentColor;fill:none;stroke-width:1.15}
+.coDeck button:hover,.coDeck select:hover{color:var(--tone);border-color:var(--tone)}
+.coDeck button:focus-visible,.coDeck select:focus-visible{outline:2px solid var(--tone);outline-offset:-2px}
+.coDeck .coViews{display:flex;gap:.45cqw;margin-top:1.4cqw}
+.coDeck .coViews:empty{display:none}
+.coDeck .coViews button{font-size:1.12cqw;padding:.65cqw}
+.coDeck .coViews button[aria-pressed=true]{color:var(--tone);border-color:currentColor}
+.coDeck .coViews button:hover{border-color:var(--tone)}
+.coDeck .coSlide.focus .coImg img{width:100%;height:100%;object-fit:contain}
+.coFull{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#090909;color:#fff;cursor:zoom-out}
+.coFull::backdrop{background:#090909}
+.coFull img{width:100%;height:100%;object-fit:contain}
+.coFull button{position:absolute;top:12px;right:12px;background:#111;color:white;border:1px solid #777;padding:10px 16px;cursor:pointer}
+.coDeck:fullscreen .coSlide,.coDeck.expanded .coSlide{width:min(100%,calc((100dvh - 66px)*16/9));container-type:normal}
+@container(max-width:740px){
+.coDeck .coBar{grid-template-columns:minmax(0,1fr) auto;font-size:11px;gap:5px;padding:5px}
+.coBar .coArrows{grid-area:2/1/3/3}.coBar .coArrows button{width:36%;max-width:136px}
+.coBar button,.coBar select{padding:4px}.coBar select{max-width:calc(100% - 43px)}
+.coDeck .coSlide{aspect-ratio:auto;height:119cqw;grid-template: auto 54cqw minmax(0,1fr) auto / 1fr;padding:4cqw;gap:2.5cqw}
+.coDeck .coArt{grid-area:2/1}.coDeck .coText{grid-area:3/1;align-self:start}
+.coDeck .coTag,.coDeck .coFoot,.coDeck .coLabel{font-size:2.25cqw}
+.coDeck .coTitle,.coDeck .cover .coTitle{font-size:5.3cqw}
+.coDeck .coCopy,.coDeck .cover .coCopy{font-size:3.2cqw;line-height:1.32}
+.coDeck .coViews button{font-size:2.7cqw;padding:1.5cqw}
+.coDeck:fullscreen .coSlide,.coDeck.expanded .coSlide{width:100%;height:119cqw}
+}
+.coDeck:fullscreen,.coDeck.expanded{overflow:auto;align-content:safe center}
+.coStage{width:100%;container-type:inline-size}
+.coDeck:is(:fullscreen,.expanded) .coStage{width:min(100%,calc((100dvh - 68px)*16/9))}
+@media(max-width:740px){.coDeck:is(:fullscreen,.expanded) .coStage{width:100%}}
+.coDeck .coImg svg{width:100%;height:100%;display:block}
+.coDeck .coImg svg image{max-width:none}
+</style><style>
+.coDeck .coViews:not(:empty){display:block;border-top:1px solid var(--edge);padding-top:1.05cqw;margin-top:2.2cqw;color:var(--tone);font:400 1.12cqw/1.5 'DM Mono',monospace;letter-spacing:.015em}
+.coDeck .coSlide .coVisual{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.coDeck .page1 .coVisual{grid-template-rows:1fr 2.15fr}
+.coDeck .page4 .coVisual{grid-template-columns:1.9fr 1fr;grid-template-rows:1fr 1fr}
+.coDeck .page4 .coImg:first-child{grid-row:1/3}
+.coDeck .page5 .coVisual{grid-template-rows:3fr 1fr}
+.coDeck .page6 .coVisual{grid-template-rows:1fr 1.26fr}
+.coDeck .page7 .coVisual{grid-template-columns:1fr 1fr}
+.coDeck .coVisual .coImg{min-height:0}
+.coDeck .coVisual .coImg svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.coFull .coLarge,.coFull .coLarge svg,.coFull .coLarge img{width:100%;height:100%;display:block;object-fit:contain}
+.coDeck .coSlide.page8 .coTitle{font-size:3.25cqw}
+@container(max-width:740px){.coDeck .coSlide{height:132cqw}.coDeck .coViews:not(:empty){font-size:2.55cqw}.coDeck .coSlide.page8 .coTitle{font-size:5cqw}.coDeck:is(:fullscreen,.expanded) .coSlide{height:132cqw}}
+</style><style>
+.coDeck .coCopy{white-space:pre-line}
+.coDeck .page8 .coCopy{font:400 2.18cqw/1.38 Georgia,serif;color:var(--ink)}
+.coDeck .page8 .coTitle{font-size:3.25cqw}
+.coDeck .page7 .coVisual{grid-template-columns:minmax(0,1fr)}
+.coDeck .coSlide .coViews.optics{display:flex;flex-wrap:wrap;gap:.5cqw}
+.coDeck .coViews.optics button{font:400 1.12cqw/1.4 Inter,Arial,sans-serif;padding:.7cqw .9cqw;min-height:32px}
+.coDeck .coSlide.page6 .coVisual{grid-template-rows:minmax(0,1fr)}
+.coDeck .coSlide.page6 .coArt{min-width:0}
+.coDeck .coSlide.page6 .coLabel{font-size:1cqw}
+.coDeck .coSlide.page6 .coImg img{object-fit:contain}
+.coDeck .coSlide.page7 .coImg img{object-fit:contain}
+@container(max-width:740px){
+.coDeck .page8 .coCopy{font-size:4.2cqw}
+.coDeck .coViews.optics button{font-size:2.75cqw;padding:1.2cqw}
+.coDeck .coSlide.page6 .coLabel{font-size:2.25cqw}
+.coDeck .coSlide.page7,.coDeck .coSlide.page6{height:142cqw}
+}
+</style><style>
+.coDeck .coSlide .coArt .coLabel{display:block;text-align:center;justify-self:stretch;width:100%;margin:0;padding:0;text-wrap:balance;line-height:1.45}
+.coDeck .coSlide .coArt{justify-items:stretch}
+.coDeck .coSlide .coVisual{min-width:0}
+.coDeck .coSlide.page5 .coVisual{grid-template: minmax(0,1fr)/minmax(0,1fr)}
+.coDeck .coSlide.page5 .coImg img{object-fit:contain}
+.coDeck .coSlide.page5 .coImg svg{width:76%;height:92%;margin:auto}
+.coDeck .coSlide.page2 .coTitle{font-size:3.25cqw}
+.coDeck .coSlide .coViews.optics button{cursor:pointer}
+@container(max-width:740px){
+.coDeck .coSlide.page2 .coTitle{font-size:5.3cqw}
+.coDeck .coSlide:is(.page5,.page6,.page7){height:auto;min-height:141cqw;grid-template-rows:auto 61cqw auto auto}
+.coDeck .coSlide .coArt .coLabel{font-size:clamp(10px,2.45cqw,16px)}
+.coDeck .coSlide .coViews.optics button{min-height:38px;font-size:clamp(12px,2.8cqw,17px)}
+}
+</style></head><body class="coOnly"><main><div class="coDeck" id="coDeck" tabindex="0" role="region" aria-label="Campus Obscura research presentation"><div class="coStage"><div class="coSlide cover"><div class="coTag">01 / Opening</div><div class="coText"><h3 class="coTitle" aria-live="polite">Campus Obscura</h3><p class="coCopy">What changes when you step inside the camera?</p><div class="coViews"></div></div><div class="coArt"><div class="coVisual"><div class="coImg"><img alt="Inverted atrium inside the gallery installation" src="./images/campus/gallery.webp"></div></div><div class="coLabel">Nicholas Lowe / University of Florida / M.Arch 2011</div></div><div class="coFoot"><span>Campus Obscura / Nicholas Lowe</span><span class="coNum">01</span></div></div></div>
+<div class="coBar"><div><select aria-label="Choose slide"></select><span class="coCount">1 / 9</span></div><div class="coArrows"><button aria-label="Previous slide"><svg viewBox="0 0 34 16"><path d="M32 8H2m6-6L2 8l6 6"/></svg></button><button aria-label="Next slide"><svg viewBox="0 0 34 16"><path d="M2 8H32m-6-6 6 6-6 6"/></svg></button></div><div><button class="coPlay">Play</button><button class="coLight">Light</button><button class="coExpand">Fullscreen</button></div></div>
+<dialog class="coFull"><div class="coLarge"></div><button>Close ×</button></dialog></div></main><script>(()=>{const assets={"horizon": "images/UF_Campus_Obscaura_Water_Lens_UF_Campus.webp", "dwelling": "images/UF_Campus_Obscaura_Dwelling_Camera_Obscura_bedroom_prototype.webp", "taxonomy": "images/campus/taxonomy-of-light.jpg", "opening": "images/campus/aperture.webp", "section": "images/campus/section.webp","room": "./images/campus/gallery.webp", "curve": "./images/campus/curved-plane.webp", "neg": "./images/campus/curved-negative.webp", "walk": "./images/campus/negatives.jpg", "atrium": "./images/campus/atrium.png", "box": "./images/campus/camera-board.webp", "film": "./images/campus/film-board.webp", "route": "./images/campus/route.jpg", "plaza": "./images/campus/plaza.jpg", "sections": "./images/campus/optical-sections.jpg", "water": "./images/campus/water.jpg", "shaft": "./images/campus/shaft.jpg", "chamber": "./images/campus/chamber.jpg", "fold": "./images/campus/accordion.webp"}, slides=[["Opening", "Campus Obscura", "What changes when you step inside the camera?", "room", "Nicholas Lowe  /  University of Florida  /  M.Arch 2011", ""], ["Montage", "Directing the Gaze", "Three o’clock. Century Tower chimes. The tower is still out of sight.\n\nA passage narrows the field of view. A turn reveals the tower. What directs the gaze in the interval between sound and sight?", "stills movie", "Studies of spectatorship  /  Campus Obscura film still", ""], ["Instrument", "Curved Plane Pinhole Camera", "A Caribbean Rounds cedar cigar box holds a curved sheet of blueprint paper. The pinhole stays fixed. The distance light travels changes across the sheet.", "camera", "Cedar cigar box  /  Pinhole camera and oak tripod", "Aperture  /  Duration  /  Curvature"], ["Reflection", "A Second Horizon", "The colonnade frames a strip of campus. Rain repeats the view underfoot. At the edge of the puddle, the ground becomes a second sky.", "horizon", "University of Florida  /  Water reflection, 2011", "Where does one view end and another begin?"], ["Curved plane", "Five minutes in the atrium", "The edges of the paper sit closer to the pinhole than the center. Over a five-minute exposure, the atrium bends across the sheet. What looks like a curve in the building begins inside the camera.", "atrium curve neg", "Atrium exposure  /  Curved film holder and pinhole study", "The section of the camera shapes the image"], ["Installation", "The Inverted Atrium", "Blackout panels shut out daylight except at a single opening. Inside the gallery, people crossing the atrium appear upside down, moving across vellum mounted on glass.", "room", "University of Florida  /  Gallery installation, 2011", ""], ["Itinerary", "Vehicles of Shadow", "Six optical installations mark a proposed walk from a dwelling, past a field, through a tunnel and along a sinkhole. Century Tower slips in and out of sight.", "route", "Vehicles of Shadow  /  Proposed campus itinerary, 2011", ""], ["Submerged montage", "Can you touch an image?", "Beneath the plaza, a mirror would turn a view of campus down onto water. The water would reflect it onto plaster overhead. A fingertip drawn across the pool would send a ripple through the image.", "shaft", "Light shaft  /  Sectional model · Proposed optical path", ""], ["Epilogue", "The Campus, Seen Twice", "“This place is familiar but strange. A space where you are the voyeur and the voyager. This is the Campus Obscura.”", "chamber", "Plaza of the Cameras  /  Chamber study", "Nicholas Lowe  /  Adapted from the thesis conclusion, 2011"]];
+const root=document.querySelector('#coDeck'), $=s=>root.querySelector(s),menu=$('select'),view=$('.coVisual'),stage=$('.coSlide'),modal=$('.coFull'),play=$('.coPlay'),full=$('.coExpand');
+let index=0,timer=null;
+const pad=i=>String(i+1).padStart(2,'0');
+slides.forEach((a,i)=>menu.add(new Option(pad(i)+' · '+a[0],i)));
+function stop(){clearInterval(timer);timer=null;play.textContent='Play'}
+function show(n){
+index=(n+slides.length)%slides.length;const [topic,title,body,keys,note]=slides[index];
+stage.className='coSlide'+(index===0?' cover':'')+([0,5].includes(index)?' wide':'');
+stage.className+=' page'+index;
+$('.coViews').textContent=slides[index][5];menu.value=index;$('.coTag').textContent=pad(index)+' / '+topic;
+$('.coTitle').textContent=title;$('.coCopy').textContent=body;$('.coLabel').textContent=note;$('.coNum').textContent=pad(index);
+$('.coCount').textContent=(index+1)+' / '+slides.length;
+view.replaceChildren();
+const crops={shaft:['shaft',1560,1560,24,20,1516,1516],water:['water',1584,1584,32,20,1536,1536],chamber:['chamber',1560,1560,32,40,1512,1512],iris:['opening',1966,925,685,152,500,500],camera:['box',1871,1035,1100,70,736,900],tower:['box',1871,1035,15,74,895,502],stills:['film',1896,1050,1008,63,784,207],movie:['film',1896,1050,1031,310,737,416],cinemas:['film',1896,1050,1008,763,784,189]};
+const choices=index===5?[
+['Gallery','room',note],
+['Aperture','iris','UF atrium  /  Digital composite of the intended field of view','The opening selects a fragment of the atrium. From inside the darkened gallery, a passerby enters the frame, crosses it and disappears.'],
+['Theaters','cinemas','Hiroshi Sugimoto  /  Theaters  ·  One exposure per film, about two hours','An entire film accumulates as a white screen. Its light reveals the proscenium, the ceiling and the empty seats. In the gallery, the image vanishes as each person passes.']
+]:index===6?[
+['Route','route',note],
+['Dwelling','dwelling','Dwelling of Estranged Voyager  /  Bedroom camera obscura','The walk begins in a bedroom. Across the courtyard, an apartment façade appears upside down on the wall. The parking lot reaches the ceiling.'],
+['Section','section','Dwelling  /  Projection across the courtyard','Trace the view from the opposite building through the opening. The rays cross at the aperture. What stood above the horizon now falls below it.'],
+['Apertures','taxonomy','Taxonomy of Light  /  Variable apertures in the dwelling','A pinhole in the cigar box. A wider opening in the dwelling. The largest aperture in the gallery. In the dwelling, changing the shape of the opening changes the pattern of light.'],
+['Tower','tower','Century Tower  /  A fixed point along the route','A gap between walls briefly frames Century Tower. The tower disappears and returns, giving the walk a rhythm and a point of orientation.'],
+['Accordion','fold','Accordion aperture  /  Variable field of view','The spectator stays in place. As the folds open and close, the edges of the view move across the landscape.']
+]:index===7?[['Shaft','shaft',note],['Sections','sections','Three optical sections  /  Proposed light paths'],['Light','water','Light study  /  The touch interaction remains a proposal'],['Plaza','plaza','Plaza of the Cameras  /  Submerged montage']]:[];
+const switches=$('.coViews');switches.classList.toggle('optics',choices.length>0);
+choices.forEach(([name,k,label,copy],i)=>{const button=document.createElement('button');button.type='button';button.textContent=name;button.setAttribute('aria-pressed',String(i===0));button.onclick=()=>{stop();for(const x of switches.children)x.setAttribute('aria-pressed',String(x===button));view.replaceChildren();$('.coCopy').textContent=copy||body;$('.coLabel').textContent=label;displayPlate(k,label)};switches.append(button)});
+for(const k of keys.split(' ')) displayPlate(k,note);
+function displayPlate(k,note){
+ const b=document.createElement('button');b.className='coImg';b.setAttribute('aria-label','Enlarge '+note);
+ const image=new Image();image.src=assets[crops[k]?.[0]||k];image.alt=note;
+ if(crops[k]){
+ const [src,w,h,x,y,cw,ch]=crops[k];
+ b.innerHTML='<svg viewBox="0 0 '+cw+' '+ch+'" aria-hidden="true"><svg width="'+cw+'" height="'+ch+'" overflow="hidden"><image x="-'+x+'" y="-'+y+'" width="'+w+'" height="'+h+'" href="'+assets[src]+'"/></svg></svg>';
+ }else b.append(image);
+ view.append(b);
+ b.onclick=()=>{stop();const holder=$('.coFull .coLarge');holder.replaceChildren(b.firstElementChild.cloneNode(true));modal.showModal()};
+}
+}
+function step(d){stop();show(index+d)}
+$('.coArrows button').onclick=()=>step(-1);$('.coArrows button:last-child').onclick=()=>step(1);
+menu.onchange=()=>{stop();show(+menu.value)};
+play.onclick=()=>{if(timer)return stop();timer=setInterval(()=>show(index+1),16000);play.textContent='Pause'};
+$('.coLight').onclick=e=>{e.currentTarget.textContent=root.classList.toggle('light')?'Dark':'Light'};
+function expandLabel(){full.textContent=document.fullscreenElement===root||root.classList.contains('expanded')?'Exit full view':'Fullscreen'}
+full.onclick=async()=>{if(document.fullscreenElement===root)await document.exitFullscreen();else if(root.classList.contains('expanded'))root.classList.remove('expanded');else{try{await root.requestFullscreen()}catch{root.classList.add('expanded')}}expandLabel()};
+document.addEventListener('fullscreenchange',expandLabel);
+modal.onclick=()=>modal.close();
+(document.querySelector('body.coOnly')?document:root).addEventListener('keydown',e=>{if(modal.open||e.target===menu)return;if(e.key==='Escape'){root.classList.remove('expanded');expandLabel()}if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+let sx,sy;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
+new IntersectionObserver(a=>{if(!a[0].isIntersecting)stop()}).observe(root);show(0)})();</script></body></html>
