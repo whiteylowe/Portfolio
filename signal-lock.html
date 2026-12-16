@@ -1476,12 +1476,65 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 #sl-film-nav .sl-cue:hover:after,#sl-film-nav .sl-cue[aria-current]:after{background:var(--cyan);border-color:var(--cyan)}
 #sl-film-nav output{font-variant-numeric:tabular-nums;white-space:nowrap}
 #content .sl-research-close .sl-reflection{max-width:65ch;font-size:clamp(16px,1.4vw,20px);line-height:1.65;color:var(--white-mid);margin:16px 0}
-</style></head>
+</style><style>
+#content .sl-interaction-sub{display:block;font:400 11px/1.4 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:0 0 9px}
+#signal-presentation .cover .grd-heading h3{font-size:3.85cqw;line-height:1.12;text-wrap:balance}
+#signal-presentation .cover .grd-heading p{font-size:1.65cqw;line-height:1.45}
+#signal-presentation .grd-heading h3{font-size:3.05cqw;line-height:1.13;text-wrap:balance}
+#signal-presentation .grd-heading p{font-size:1.55cqw;line-height:1.4}
+#signal-presentation .sl-gaze-diagram{min-width:0;display:grid;place-items:center;color:var(--ink);height:100%}#signal-presentation .sl-gaze-diagram svg{width:100%;max-height:100%}
+#signal-presentation .sl-affordances{grid-template-columns:1.5fr 1fr;gap:2cqw}
+#content #signal-presentation .sl-motion-grid{margin:0 auto;max-width:none;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8cqw;align-items:stretch;height:100%;min-height:0}
+#signal-presentation .sl-motion-grid figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;justify-items:center;margin:0;overflow:hidden}
+#content #signal-presentation .sl-motion-grid .miso-media{height:100%;width:auto;max-width:100%;aspect-ratio:9/16;min-height:0;position:relative;overflow:hidden}
+#signal-presentation .sl-motion-grid video{width:100%;height:100%;object-fit:cover;display:block}
+#content #signal-presentation .sl-motion-grid figcaption{margin:.65cqw 0 0;text-align:center;color:var(--ink);line-height:1.25}
+#content #signal-presentation .sl-motion-grid figcaption strong{font:400 1.45cqw/1.2 Inter,sans-serif;margin:0 0 .35cqw;color:var(--ink)}
+#signal-presentation .sl-motion-grid figcaption span{font:400 1.05cqw/1.2 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#content #signal-presentation .sl-motion-grid .miso-hud-label{font-size:.95cqw;padding:.3cqw .45cqw}
+#content #signal-presentation .sl-motion-grid .miso-hud-icon{font-size:1.1cqw}
+#signal-presentation .sl-three .grd-evidence{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6cqw}
+#signal-presentation .sl-three .grd-heading{grid-template-columns:1fr 1fr}
+</style>
+<style>
+#content .hero{grid-template-columns:minmax(0,1fr);align-items:center;min-height:460px;gap:0}
+#content .hero>div:not(.hero-bg-video){max-width:700px;width:100%}
+#content .hero-title{font-size:clamp(48px,6vw,84px);letter-spacing:.035em;line-height:1.06;margin-bottom:18px}
+#content .hero-eyebrow{margin-bottom:24px}
+#content .hero-subtitle{max-width:none;margin-bottom:18px;line-height:1.6}
+#content .hero-intro{font-size:clamp(15px,1.35vw,18px);font-weight:300;line-height:1.7;color:rgba(245,250,253,.88);max-width:48ch;margin:0 0 24px}
+#content .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#content .hero-actions .hero-demo-link{margin:0;min-height:40px;justify-content:space-between;min-width:265px;font-size:11px;letter-spacing:.08em}
+#content .hero-methods{font:400 10px/1.8 'DM Mono',monospace;color:rgba(225,235,241,.65);margin-top:24px;letter-spacing:.035em}
+#content .hero-methods span{margin:0 5px;color:var(--cyan)}
+#content .hero-bg-video::after{background:linear-gradient(90deg,rgba(5,5,7,.84),rgba(5,5,7,.55) 43%,rgba(5,5,7,.08) 82%),linear-gradient(0deg,rgba(5,5,7,.75),transparent 55%)}
+@media(max-width:750px){#content .hero{min-height:0;padding:48px 25px}#content .hero-title{font-size:clamp(38px,9vw,60px)}#content .hero-actions .hero-demo-link{min-width:0;width:min(100%,290px)}#content .hero-bg-video::after{background:rgba(5,5,7,.66)}}
+</style>
+<style>
+.sl-principles-page{max-width:1000px;margin:38px auto 0;padding-top:24px;border-top:1px solid var(--border)}
+.sl-principles-page>h3{font:300 21px/1.3 Inter,sans-serif;color:var(--white);margin-bottom:24px}
+.sl-principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sl-principle{border-top:1px solid rgba(100,200,255,.28);padding-top:14px;min-width:0}
+.sl-principle>span{font:400 10px/1.4 'DM Mono',monospace;color:var(--cyan)}
+.sl-principle h3{font:400 18px/1.25 Inter,sans-serif;color:var(--white);margin:10px 0}
+.sl-principle strong{display:block;font:400 13px/1.5 Inter,sans-serif;color:var(--white);margin-bottom:7px}
+.sl-principle p,.sl-principles-note{font:300 13px/1.7 Inter,sans-serif;color:var(--white-mid)}
+.sl-principles-note{margin-top:22px;font-size:11px}
+#signal-presentation .sl-principles-slide{grid-template-rows:auto auto minmax(0,1fr) auto}
+#signal-presentation .sl-principles-slide .sl-principles-grid{align-self:center;gap:3cqw}
+#signal-presentation .sl-principle{border-color:var(--rule);padding-top:1.5cqw}
+#signal-presentation .sl-principle>span{color:var(--muted);font-size:1.3cqw}
+#signal-presentation .sl-principle h3{color:var(--ink);font-size:2.7cqw;margin:1.2cqw 0}
+#signal-presentation .sl-principle strong{color:var(--ink);font-size:1.65cqw;margin-bottom:1cqw}
+#signal-presentation .sl-principle p{color:var(--muted);font-size:1.65cqw;line-height:1.5}
+@media(max-width:650px){.sl-principles-page .sl-principles-grid{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
 <body>
 
 
 <header class="nl-top"><div class="nl-in"><a href="index.html" class="nl-name">Nicholas Lowe</a>
- <nav class="nl-nav" aria-label="Site navigation"><details><summary class="nl-here">XR Systems</summary><div class="nl-links"><a href="signal-lock.html" aria-current="page">Signal Lock</a><a href="spatial-companion.html">Spatial Companion</a><a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary>Research</summary><div class="nl-links"><a href="grey-residence.html">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="index.html?open=digital-twin#digital-twin-architecture">Digital Twin Architecture</a></div></details><a href="index.html?open=about">About</a></nav>
+ <nav class="nl-nav" aria-label="Site navigation"><details><summary class="nl-here">XR Systems</summary><div class="nl-links"><a href="signal-lock.html" aria-current="page">Signal Lock</a><a href="spatial-companion.html">Spatial Companion</a><a href="perceptual-interfaces.html">Perceptual Interfaces</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary>Research</summary><div class="nl-links"><a href="grey-residence.html">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="perceptual-interfaces.html">Perceptual Interfaces</a></div></details><a href="index.html?open=about">About</a></nav>
  <div class="nl-actions"><button id="audio-toggle" aria-label="Audio" type="button" aria-pressed="false"><svg class="speaker" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><details><summary>Contact</summary><div class="nl-links"><a href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/whiteylowe" target="_blank" rel="noopener">GitHub</a><a href="mailto:nicklowe3d@gmail.com">Email</a></div></details><button type="button" class="nl-theme" id="case-theme-switch">Paper view</button></div></div></header>
 
 
@@ -1503,27 +1556,15 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
       </video>
     </div>
     <div>
-      <div class="hero-eyebrow">XR Systems &nbsp;/&nbsp; Cross-Device Interaction</div>
-      <h1 class="hero-title">Signal<br>Lock</h1>
+      <div class="hero-eyebrow">XR Systems / Cross-Device Interaction</div>
+      <h1 class="hero-title">Signal Lock</h1>
       <div class="hero-subtitle">Spatial targeting across tablet and wearable AR</div>
-      <div class="tools-strip">
-        <span class="tool-tag">Unreal Engine</span>
-        <span class="tool-tag">JavaScript + Canvas</span>
-        <span class="tool-tag">Interactive UI</span>
-        <span class="tool-tag">Motion Design</span>
-        <span class="tool-tag">Spatial Interaction</span>
+      <p class="hero-intro">Plan from a map, refine a target in the world, and carry that intent across tablet, gesture and smart glasses.</p>
+      <div class="hero-actions">
+        <a class="hero-demo-link" href="https://whiteylowe.github.io/Signal-Lock/" target="_blank" rel="noopener noreferrer">Explore browser prototype <span aria-hidden="true">↗</span></a>
+        <a class="hero-demo-link" href="#signal-presentation">View research presentation <span aria-hidden="true">↓</span></a>
       </div>
-      <a class="hero-demo-link" href="https://whiteylowe.github.io/Signal-Lock/" target="_blank" rel="noopener noreferrer">Explore browser prototype <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="hero-story">
-      <div class="hero-meta-block">
-        <div class="hero-meta-label">Interaction system</div>
-        <div class="hero-meta-text">Plan from a map, refine a target in the world, and follow its response through a shared visual language.</div>
-      </div>
-      <div class="hero-meta-block">
-        <div class="hero-meta-label">Research focus</div>
-        <div class="hero-meta-text">Framing, spatial orientation and continuity of intent.</div>
-      </div>
+      <div class="hero-methods">Unreal Engine <span>·</span> JavaScript + Canvas <span>·</span> Motion Design</div>
     </div>
   </div>
 
@@ -1580,7 +1621,7 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
   <section class="section fade-up sl-flight" aria-labelledby="sl-flight-title">
     <div>
       <div class="section-label">Gesture study / Concept film</div>
-      <h2 id="sl-flight-title">Beyond arm’s reach</h2>
+      <h2 id="sl-flight-title">Reach exceeds grasp</h2>
       <p class="section-intro">Up close, two hands frame the drone. As it recedes into the trees, the frame follows it. I made this study to explore how a gesture could end while its effect remains visible through the glasses.</p>
     </div>
     <video width="320" height="178" muted autoplay loop playsinline controls preload="metadata" aria-label="Flight interface concept. A hand gesture frames a hovering drone, followed by a view through wearable glasses."><source src="./videos/Signal_Drone.mp4" type="video/mp4"></video>
@@ -1589,7 +1630,6 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
     <!-- Interactive studies -->
   <div class="section fade-up" id="prototype-studies">
     <div class="section-label">Interactive studies</div>
-    <p class="section-intro">Targeting, command states and feedback form a shared interaction vocabulary.</p>
     <div class="proto-grid prototype-emphasis">
       <div class="proto-card">
         <div class="prototype-status">INTERACTIVE / BROWSER</div>
@@ -1616,7 +1656,7 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
   <!-- The visual contrast between the two views -->
   <div class="section fade-up">
     <div class="section-label">02 / From screen to world</div>
-    <p class="section-intro">From an overview of the environment to a situated view of the task.</p>
+    <p class="section-intro">As the viewpoint changes, the selected target becomes a persistent spatial reference.</p>
     <div class="ar-wearable-hero">
       <img src="./images/Ar_Wearable_1.jpg" alt="Conceptual relationship between a handheld drone-control screen and wearable AR" onerror="this.style.display='none'">
     </div>
@@ -1644,7 +1684,7 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 
   <div class="section fade-up" id="framing-studies">
     <div class="section-label">Framing as a spatial language</div>
-    <p class="section-intro">A consistent framing language connects spatial reference, camera sequences, contextual modes and feedback. Stencil geometry, thumbnail placement and recognizable silhouettes provide a vocabulary for wearable displays across tasks and hardware generations.</p>
+    <p class="section-intro">Reticles, stencils and thumbnails give spatial information a recognizable form. Their geometry communicates what is being observed, selected or acted upon.</p>
     <div class="sketch-grid">
       <figure><a href="./images/Signal_Lock_Sketch_01.jpg" target="_blank" rel="noopener" aria-label="Open full-size framing and interface sketches"><img src="./images/Signal_Lock_Sketch_01.jpg" alt="Original notebook studies of stencil placement, directional targeting, aperture, region focus and icon states" loading="lazy"></a><figcaption><strong>01 / Framing and visual grammar.</strong> Stencil placement, directional cues, region focus, exposure and alternative silhouettes.</figcaption></figure>
       <figure><a href="./images/Signal_Lock_Sketch_02.jpg" target="_blank" rel="noopener" aria-label="Open full-size interaction sequence sketches"><img src="./images/Signal_Lock_Sketch_02.jpg" alt="Original notebook studies of cascading reticles, photography, viewfinder modes, object focus and navigation sequences" loading="lazy"></a><figcaption><strong>02 / Interaction sequences and contextual modes.</strong> Camera sequences, cascading reticles, object selection, spatial composition and navigation.</figcaption></figure>
@@ -1705,9 +1745,8 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
   <!-- Animated Perceptual Exchange GIF remains intact -->
   <div class="section fade-up">
     <div class="section-label">The shared interaction model</div>
-    <p class="reticle-intro">One task, two perspectives: spatial overview and situated feedback.</p>
     <div class="perceptual-exchange-media" style="width:100%; border:1px solid var(--border); overflow:hidden;">
-      <img src="./gifs/Signal_Lock_Perceptual_Exchange.gif" alt="Animated concept of information shared between control surface and wearable AR" style="width:100%;display:block;opacity:0.92;" onerror="this.style.display='none'">
+      <img src="./gifs/Signal_Lock_Perceptual_Exchange.gif" onerror="this.onerror=null;this.src='./gifs/Signal_Lock_Situated.gif'" alt="Animated concept of information shared between control surface and wearable AR" style="width:100%;display:block;opacity:0.92;" onerror="this.style.display='none'">
     </div>
   </div>
 
@@ -1729,70 +1768,71 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 
   <!-- Midnight Miso / spatial application -->
   <section class="section fade-up miso-chapter" id="midnight-miso">
-    <div class="section-label">Spatial application / Midnight Miso</div>
-    <h2>Architecture as an addressable interface.</h2>
-    <p class="section-intro">Built in Unreal Engine, Midnight Miso tests Signal Lock’s screen-based interaction language in first-person perspective. Wireframe overlays reveal architectural openings, surfaces and service points as gaze targets for delivery and granular spatial interaction.</p>
-    <figure>
-      <div class="miso-media"><video autoplay muted loop playsinline preload="metadata" aria-label="Wearable view of architectural targeting and wireframe selection"><source src="./videos/Midnight_Glasses.mp4?v=2" type="video/mp4"></video></div>
-      <div class="miso-sequence" aria-label="Interaction sequence"><span><i>01</i> Orient</span><b aria-hidden="true">→</b><span><i>02</i> Acquire</span><b aria-hidden="true">→</b><span><i>03</i> Select</span><b aria-hidden="true">→</b><span><i>04</i> Direct</span></div>
-      <figcaption>Gaze-relative targeting / A central reticle establishes a spatial reference; relative motion reveals target direction and distance beyond the center of gaze.</figcaption>
-    </figure>
-    <div class="miso-context">
-      <figure>
-        <div class="miso-context-frame miso-drone-view">
-          <img src="./images/DRone_Day_1.webp" alt="Custom Midnight Miso courier drone carrying a delivery box." loading="lazy">
-          <img class="miso-night-view" src="./images/Drone_Night.webp" alt="" loading="lazy">
-          <img class="miso-original-drone" src="./images/SD_Drone_2.png" alt="" loading="lazy" onerror="this.remove()">
-        </div>
-        <figcaption><strong>Delivery agent</strong>I designed and modeled the courier in Maya. The glasses study explores when an autonomous courier should ask a person to choose the final drop-off.</figcaption>
-      </figure>
-      <figure>
-        <div class="miso-context-frame miso-stencil-view">
-          <img src="./images/Midnight_Miso_Stencil_Loop.gif" width="880" height="1187" alt="Cyan outlines cycle through the two docking bays, pickup counter, side service hatch, balcony edge and lower stair landing." loading="lazy">
-        </div>
-        <figcaption><strong>Candidate delivery points</strong>The glasses trace existing openings, ledges, and landings so a person can specify where a courier should go.</figcaption>
-      </figure>
-    </div>
-    <div class="miso-delivery-studies">
-      <figure>
-        <div class="miso-media">
-          <video autoplay muted loop playsinline preload="metadata" aria-label="A delivery drone hovers in front of the building.">
-            <source src="./videos/Miso_Select_Delivery.mp4" type="video/mp4">
-          </video>
-          <div class="miso-hud-prompt">
-            <svg class="miso-hud-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6"/><path class="miso-chevron" d="m4.5 6.3 3.5 3 3.5-3"/></svg>
-            <span class="miso-hud-label">Where should I deliver?</span>
-          </div>
-        </div>
-        <figcaption><strong>Choose the drop-off</strong>The reticle settles on the approaching courier. The question mark leaves the choice of landing spot with the recipient.</figcaption>
-      </figure>
-      <figure>
-        <div class="miso-media">
-          <video autoplay muted loop playsinline preload="metadata" aria-label="A green marker distinguishes one courier among yellow markers at the restaurant.">
-            <source src="./videos/Miso_Read_Air_Traffic_Green.mp4" type="video/mp4">
-          </video>
-          <div class="miso-hud-prompt miso-courier-prompt">
-            <svg class="miso-hud-icon miso-courier-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false"><circle class="miso-courier-ring" cx="8" cy="8" r="5.4"/><circle cx="8" cy="8" r="3.1"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
-            <span class="miso-hud-label">Courier in view</span>
-          </div>
-        </div>
-        <figcaption><strong>Courier in view</strong>Three pairs of pulses pick out the green marker as the drones cross paths. Then the cue falls silent.</figcaption>
-      </figure>
-      <figure>
-        <div class="miso-media">
-          <video autoplay muted loop playsinline preload="metadata" aria-label="Route lines connect drones in front of Midnight Miso as the viewpoint approaches.">
-            <source src="./videos/Miso_Restaurant_Approach.mp4" type="video/mp4">
-          </video>
-          <div class="miso-hud-prompt miso-arrival-prompt">
-            <svg class="miso-hud-icon miso-confirm-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="m4.7 8 2.2 2.2 4.3-4.5"/></svg>
-            <span class="miso-hud-label">Midnight Miso ahead</span>
-          </div>
-        </div>
-        <figcaption><strong>Midnight Miso ahead</strong>A scan follows the lettering on the façade. The name above the counter confirms the destination.</figcaption>
-      </figure>
-    </div>
-    <p class="section-intro miso-study-takeaway">Motion studies · Unreal Engine and synchronized interface overlays. The tracks follow these recorded flights.</p>
-  </section>
+<div class="section-label">Spatial application / Midnight Miso</div>
+<h2>Architecture as a spatial interface.</h2>
+<p class="section-intro">Built in Unreal Engine, Midnight Miso tests Signal Lock’s screen-based interaction language in first-person perspective. Wireframe overlays reveal architectural openings, surfaces and service points as gaze targets for delivery and granular spatial interaction.</p>
+<figure>
+<div class="miso-media"><video aria-label="Wearable view of architectural targeting and wireframe selection" autoplay="" loop="" muted="" playsinline="" preload="metadata"><source src="./videos/Midnight_Glasses.mp4?v=2" type="video/mp4"/></video></div>
+<div aria-label="Interaction sequence" class="miso-sequence"><span><i>01</i> Orient</span><b aria-hidden="true">→</b><span><i>02</i> Acquire</span><b aria-hidden="true">→</b><span><i>03</i> Select</span><b aria-hidden="true">→</b><span><i>04</i> Direct</span></div>
+<figcaption>Gaze-relative targeting / A central reticle establishes a spatial reference; relative motion reveals target direction and distance beyond the center of gaze.</figcaption>
+</figure>
+<div class="miso-context">
+<figure>
+<div class="miso-context-frame miso-drone-view">
+<img alt="Custom Midnight Miso courier drone carrying a delivery box." loading="lazy" src="./images/DRone_Day_1.webp"/>
+<img alt="" class="miso-night-view" loading="lazy" src="./images/Drone_Night.webp"/>
+<img alt="" class="miso-original-drone" loading="lazy" onerror="this.remove()" src="./images/SD_Drone_2.png"/>
+</div>
+<figcaption><strong>Delivery agent</strong>I designed and modeled the courier in Maya. The glasses study explores when an autonomous courier should ask a person to choose the final drop-off.</figcaption>
+</figure>
+<figure>
+<div class="miso-context-frame miso-stencil-view">
+<img alt="Cyan outlines cycle through the two docking bays, pickup counter, side service hatch, balcony edge and lower stair landing." height="1187" loading="lazy" src="./images/Midnight_Miso_Stencil_Loop.gif" width="880"/>
+</div>
+<figcaption><strong>Candidate delivery points</strong>The glasses trace existing openings, ledges, and landings so a person can specify where a courier should go.</figcaption>
+</figure>
+</div>
+<div class="miso-delivery-studies">
+<figure>
+<div class="miso-media">
+<video aria-label="A delivery drone hovers in front of the building." autoplay="" loop="" muted="" playsinline="" preload="metadata">
+<source src="./videos/Miso_Select_Delivery.mp4" type="video/mp4"/>
+</video>
+<div class="miso-hud-prompt">
+<svg aria-hidden="true" class="miso-hud-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.2" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.6"></circle><path class="miso-chevron" d="m4.5 6.3 3.5 3 3.5-3"></path></svg>
+<span class="miso-hud-label">Where should I deliver?</span>
+</div>
+</div>
+<figcaption><strong>Choose the drop-off</strong><span class="sl-interaction-sub">Agent inquiry</span>The reticle settles on the approaching courier. The question mark leaves the choice of landing spot with the recipient.</figcaption>
+</figure>
+<figure>
+<div class="miso-media">
+<video aria-label="A green marker distinguishes one courier among yellow markers at the restaurant." autoplay="" loop="" muted="" playsinline="" preload="metadata">
+<source src="./videos/Miso_Read_Air_Traffic_Green.mp4" type="video/mp4"/>
+</video>
+<div class="miso-hud-prompt miso-courier-prompt">
+<svg aria-hidden="true" class="miso-hud-icon miso-courier-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.1" viewbox="0 0 16 16"><circle class="miso-courier-ring" cx="8" cy="8" r="5.4"></circle><circle cx="8" cy="8" r="3.1"></circle><circle cx="8" cy="8" fill="currentColor" r="1" stroke="none"></circle></svg>
+<span class="miso-hud-label">Courier in view</span>
+</div>
+</div>
+<figcaption><strong>Courier in view</strong><span class="sl-interaction-sub">Object disambiguation</span>Three pairs of pulses pick out the green marker as the drones cross paths. Then the cue falls silent.</figcaption>
+</figure>
+<figure>
+<div class="miso-media">
+<video aria-label="Route lines connect drones in front of Midnight Miso as the viewpoint approaches." autoplay="" loop="" muted="" playsinline="" preload="metadata">
+<source src="./videos/Miso_Restaurant_Approach.mp4" type="video/mp4"/>
+</video>
+<div class="miso-hud-prompt miso-arrival-prompt">
+<svg aria-hidden="true" class="miso-hud-icon miso-confirm-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.5"></circle><path d="m4.7 8 2.2 2.2 4.3-4.5"></path></svg>
+<span class="miso-hud-label">Midnight Miso ahead</span>
+</div>
+</div>
+<figcaption><strong>Midnight Miso ahead</strong><span class="sl-interaction-sub">Spatial orientation</span>A scan follows the lettering on the façade. The name above the counter confirms the destination.</figcaption>
+</figure>
+</div>
+<p class="section-intro miso-study-takeaway">The city becomes a testing ground for perceptual communication. Synchronizing drone flight, spatial targeting and AR feedback, these studies explore when information should appear, what it should attach to, and when it should disappear.</p>
+<div class="sl-principles-page"><h3>Design considerations</h3><div class="sl-principles-grid"><div class="sl-principle"><span>01</span><h3>Timing</h3><strong>When should a signal appear?</strong><p>Introduce feedback at the moment it becomes relevant.</p></div><div class="sl-principle"><span>02</span><h3>Spatial association</h3><strong>What should it attach to?</strong><p>Bind the cue to the agent, object or architectural feature it describes.</p></div><div class="sl-principle"><span>03</span><h3>Visual economy</h3><strong>When should it disappear?</strong><p>Withdraw feedback once it has served its purpose, preserving awareness of the surroundings.</p></div></div><p class="sl-principles-note">Unreal Engine motion studies with synchronized interface overlays.</p></div>
+</section>
 
 
   <div class="section fade-up closing-wearable">
@@ -1805,12 +1845,83 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
     
   </div>
 
-  <section class="section fade-up sl-research-close" aria-labelledby="sl-end">
-    <div class="sl-question-kicker">The handoff &nbsp; / &nbsp; Spatial precision</div>
-    <h2 id="sl-end">The last few feet of an address</h2>
-    <p class="sl-reflection">On a map, a single point can stand for an entire building. At street level in Midnight Miso, that point opens into a set of decisions. The balcony, the stair and the service window all share an address. Each requires a different approach.</p>
-    <p class="sl-reflection">I started by asking how to keep a target in view. The harder question was when to let the person standing there change it. The courier can find the building. Only the recipient can say which landing is within reach.</p>
-  </section>
+  <section aria-labelledby="sl-end" class="section fade-up sl-research-close">
+<div class="sl-question-kicker">The handoff   /   Spatial intent</div>
+<h2 id="sl-end">Intent across interfaces</h2>
+<p class="sl-reflection">A tablet establishes a spatial task. A gesture refines it in the world. A wearable display maintains its spatial reference as the person moves. Across these transitions, attention, selection and confirmation must remain distinct.</p>
+<p class="sl-reflection">Signal Lock proposes treating intent as a persistent, revisable state rather than a command bound to a device. Through timing, spatial association and visual economy, perceptual feedback can preserve the relationship between a person, their task and the surrounding environment.</p>
+</section>
+
+<style>#signal-presentation{margin:4rem auto;max-width:1100px}#signal-presentation .grd-shell{--paper:#080808;--ink:#f4f2ed;--muted:#b7b4ae;--rule:#353535;--bar:#151515;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;overflow:hidden}#signal-presentation .grd-shell[data-light]{--paper:#f3f1eb;--ink:#242321;--muted:#5b5853;--rule:#ccc7bd;--bar:#e9e6de}#signal-presentation .grd-stage{aspect-ratio:16/9;container-type:inline-size;position:relative;background:var(--paper);touch-action:pan-y}#signal-presentation .grd-slide{box-sizing:border-box;height:100%;padding:2.2% 3% 1.5%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.1cqw;color:var(--ink);overflow:hidden}#signal-presentation .grd-slide[hidden]{display:none}#signal-presentation .grd-kicker{font-size:1.05cqw;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}#signal-presentation .grd-heading{display:flex;align-items:baseline;justify-content:space-between;gap:3cqw}#signal-presentation .grd-slide h3{font-size:2.65cqw;line-height:1.12;margin:0;color:var(--ink);font-weight:500;letter-spacing:-.025em;flex:1}#signal-presentation .grd-heading p{font-size:1.4cqw;line-height:1.35;margin:0;color:var(--muted);width:39%;flex-shrink:0}#signal-presentation .grd-evidence{min-height:0;display:flex;flex-direction:column;gap:.6cqw}#signal-presentation .grd-media{display:grid;grid-template-columns:minmax(0,1fr);gap:1cqw;min-height:0;flex:1;align-items:stretch}#signal-presentation .pair .grd-media{grid-template-columns:repeat(2,minmax(0,1fr))}#signal-presentation .widepair .grd-media{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#signal-presentation .grd-media img,#signal-presentation .grd-media video{width:100%;height:100%;min-height:0;object-fit:contain;display:block;border-radius:0;margin:0;max-width:none;max-height:none}#signal-presentation .grd-evidence small{font-size:1.05cqw;line-height:1.25;color:var(--muted);text-align:center}#signal-presentation .grd-foot{display:flex;justify-content:space-between;font-size:.85cqw;letter-spacing:.11em;color:var(--muted)}#signal-presentation .cover .grd-heading{display:block}#signal-presentation .cover h3{font-size:3.7cqw}#signal-presentation .cover .grd-heading p{width:auto;margin-top:.45cqw;font-size:1.55cqw}#signal-presentation .grd-controls{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--bar);color:var(--ink);flex-wrap:wrap}#signal-presentation button,#signal-presentation select{background:transparent;color:inherit;border:1px solid var(--rule);border-radius:4px;padding:7px;cursor:pointer;font:inherit;font-size:12px;min-height:36px}#signal-presentation select{max-width:39%;background:var(--bar)}#signal-presentation .grd-spacer{flex:1}#signal-presentation .grd-shell:fullscreen,#signal-presentation .grd-shell.grd-expanded{display:flex;flex-direction:column;justify-content:center;background:var(--paper);border:0;border-radius:0}#signal-presentation .grd-shell.grd-expanded{position:fixed;inset:0;z-index:99999}#signal-presentation .grd-shell:fullscreen .grd-stage,#signal-presentation .grd-shell.grd-expanded .grd-stage{width:min(100vw,calc((100dvh - 75px)*16/9));align-self:center}#signal-presentation .grd-shell:focus-visible{outline:2px solid #b9a16e}@media(max-width:600px){#signal-presentation .grd-controls{gap:4px;padding:5px}#signal-presentation button,#signal-presentation select{font-size:11px;padding:5px}#signal-presentation select{max-width:34%}}#signal-presentation .balanced .grd-media{grid-template-columns:1fr 1fr}#signal-presentation .grd-media{position:relative;grid-template-rows:minmax(0,1fr)}#signal-presentation .grd-media .grd-rotated{width:100%;height:100%;transform:rotate(-90deg) scale(.82);object-fit:contain}#signal-presentation .construction .grd-media{grid-template-columns:1fr 1.16fr}#signal-presentation .finalpair .grd-media{grid-template-columns:1.05fr 1fr;align-items:center}#signal-presentation .grd-motion-diagram{display:block;max-height:100%;aspect-ratio:2/1}#signal-presentation .grd-media img[hidden],#signal-presentation .grd-media video[hidden]{display:none}#signal-presentation .grd-media.grd-single{grid-template-columns:1fr!important}#signal-presentation .grd-controls button[data-prev],#signal-presentation .grd-controls button[data-next]{min-width:48px;min-height:48px;font-size:30px;line-height:1;padding:4px 12px}#signal-presentation .grd-stage{cursor:pointer}#signal-presentation .grd-stage video[controls],#signal-presentation .grd-stage a{cursor:auto}
+
+#signal-presentation .grd-slide.cover{grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:3cqw}
+#signal-presentation .cover .grd-evidence{grid-area:1/2/3/3;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#signal-presentation .cover .grd-heading{align-self:center;grid-area:2/1}
+#signal-presentation .cover .grd-foot{grid-area:3/1/4/3}
+#signal-presentation .cover .grd-heading h3{font-size:5.1cqw;line-height:1.04}
+#signal-presentation .cover .grd-heading p{font-size:1.8cqw;margin-top:2cqw;line-height:1.4}
+#signal-presentation .cover .grd-media img,#signal-presentation .photoStudy .grd-media img{object-fit:cover}
+#signal-presentation .photoStudy .grd-media,#signal-presentation .cover .grd-media{overflow:hidden;grid-template-rows:minmax(0,1fr)}
+#signal-presentation .photoStudy .grd-media img:first-child{object-position:50% 68%}
+#signal-presentation .photoStudy .grd-media img:last-child{object-position:50% 45%}
+
+
+#signal-presentation{scroll-margin-top:84px}
+#signal-presentation .grd-shell{container-type:inline-size}
+#signal-presentation .grd-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}
+#signal-presentation .grd-controls>div{display:flex;gap:6px;align-items:center;min-width:0}
+#signal-presentation .grd-controls select{width:178px;max-width:calc(100% - 58px);min-width:0}
+#signal-presentation .grd-tools{justify-content:flex-end}
+#signal-presentation .grd-controls .grd-arrows{justify-content:center;gap:10px}
+#signal-presentation .grd-arrows button{display:grid;place-items:center;width:clamp(84px,12cqw,144px);height:44px;padding:0;min-width:0}
+#signal-presentation .grd-arrows svg{width:50%;height:20px}
+#signal-presentation .grd-arrows button:hover,#signal-presentation .grd-arrows button:focus-visible{border-color:currentColor;color:#b9975c}
+#signal-presentation [data-count]{white-space:nowrap;font-size:13px}
+@container (max-width:740px){
+#signal-presentation .grd-controls{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px}
+#signal-presentation .grd-controls .grd-arrows{grid-area:2/1/3/3}
+#signal-presentation .grd-arrows button{width:40%;max-width:160px}
+#signal-presentation .grd-tools button{font-size:11px;padding:4px}
+#signal-presentation .grd-controls>div{gap:4px}
+#signal-presentation [data-count]{font-size:11px}
+#signal-presentation .grd-controls select{max-width:calc(100% - 43px)}
+#signal-presentation .grd-shell:is(:fullscreen,.grd-expanded) .grd-stage{width:min(100vw,calc((100dvh - 110px)*16/9))}
+}
+
+#signal-presentation{max-width:none;margin:72px 0;padding:0 64px;scroll-margin-top:130px}#signal-presentation>h2{font:300 clamp(27px,3vw,39px)/1.2 Inter,sans-serif;letter-spacing:-.035em;margin:0 0 20px;color:var(--white)}#signal-presentation>.lede{font:300 14px/1.8 Inter,sans-serif;color:var(--white-mid);margin:0 0 38px}#signal-presentation .grd-shell{font-family:Inter,sans-serif;line-height:1.4}#signal-presentation .grd-slide.cover video{object-fit:contain}#signal-presentation .grd-slide.cover img{object-fit:contain}#signal-presentation .grd-slide h3{overflow-wrap:normal}#signal-presentation .grd-media.grd-single{grid-template-columns:1fr!important}#signal-presentation .grd-controls button,#signal-presentation select{cursor:pointer} @media(max-width:700px){#signal-presentation{padding:0 18px}}</style><section id="signal-presentation"><h2>Research Presentation</h2><p class="lede">Follow a spatial target from map-based planning to wearable feedback and the final handoff.</p><div aria-label="Signal Lock research presentation" class="grd-shell" tabindex="0"><div class="grd-stage"><article class="grd-slide cover"><div class="grd-kicker">01 / Thesis</div><div class="grd-heading"><h3>Signal Lock</h3><p>How can spatial intent persist across a tablet, a gesture and a wearable display?</p></div><div class="grd-evidence"><div class="grd-media"><img alt="Handheld and wearable interface concept" data-src="./images/Ar_Wearable_1.jpg" decoding="async"/></div><small>Handheld and wearable interface concept</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>01</span></div></article><article class="grd-slide wide" hidden=""><div class="grd-kicker">02 / Planning</div><div class="grd-heading"><h3>Establish a spatial target</h3><p>The tablet establishes the task and its geographic context before the person enters a first-person view.</p></div><div class="grd-evidence"><div class="grd-media"><video aria-label="Tablet planning concept film" data-src="./videos/X_Signal_Lock_1.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Tablet planning concept film</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>02</span></div></article><article class="grd-slide widepair" hidden=""><div class="grd-kicker">03 / Handoff</div><div class="grd-heading"><h3>Carry intent across displays</h3><p>Preserve the selected target and task while changing the scale and viewpoint of the interface.</p></div><div class="grd-evidence"><div class="grd-media"><img alt="Handheld / wearable relationship" data-src="./images/Ar_Wearable_1.jpg" decoding="async"/><video aria-label="Handheld / wearable relationship" data-src="./videos/X_Signal_Lock_2.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Handheld / wearable relationship</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>03</span></div></article><article class="grd-slide cover" hidden=""><div class="grd-kicker">04 / Gesture</div><div class="grd-heading"><h3>Reach exceeds grasp</h3><p>A framing gesture establishes a target. The wearable cue maintains a visual reference after the hands are released.</p></div><div class="grd-evidence"><div class="grd-media"><video aria-label="Gesture and drone flight concept" data-src="./videos/Signal_Drone.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Gesture and drone flight concept</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>04</span></div></article><article class="grd-slide pair" hidden=""><div class="grd-kicker">05 / Design process</div><div class="grd-heading"><h3>Developing a language of attention</h3><p>Notebook studies explore how apertures, stencils and reticles frame an object in context.</p></div><div class="grd-evidence"><div class="grd-media"><img alt="Original interaction sketches" data-src="./images/Signal_Lock_Sketch_01.jpg" decoding="async"/><img alt="Original interaction sketches" data-src="./images/Signal_Lock_Sketch_02.jpg" decoding="async"/></div><small>Original interaction sketches</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>05</span></div></article><article class="grd-slide pair" hidden=""><div class="grd-kicker">06 / Gaze &amp; intent</div><div class="grd-heading"><h3>Looking is not selecting</h3><p>Eye tracking locates attention. A short stability window could filter brief saccadic transitions before a target becomes eligible for confirmation.</p></div><div class="grd-evidence"><div class="grd-media"><div class="sl-gaze-diagram"><svg aria-label="Conceptual gaze trace, stability window, and separate confirmation" role="img" viewbox="0 0 500 300" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 55V210H475" opacity=".4"></path><path d="M25 170L65 160 90 80 115 190 145 95 170 113 200 105 230 111 260 106 290 109 320 106 350 108 475 108" stroke="#67b8d5"></path><rect height="83" opacity=".6" rx="3" stroke-dasharray="5 5" width="180" x="170" y="66"></rect><path d="M350 52V210M435 52V210" opacity=".5" stroke-dasharray="4 5"></path><circle cx="435" cy="108" r="9" stroke="#67b8d5"></circle></g><g fill="currentColor" font-family="Inter, sans-serif" font-size="14"><text x="25" y="38">Gaze position over time</text><text x="25" y="235">Saccades</text><text x="175" y="235">Stability window</text><text x="360" y="235">Confirm</text><text opacity=".65" x="25" y="275">Illustrative trace · not measured data</text></g></svg></div><img alt="Situated wearable interface" data-src="./gifs/Signal_Lock_Situated.gif"/></div><small>Concept studies / gaze stabilization is a proposed interaction rule</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>06</span></div></article><article class="grd-slide cover" hidden=""><div class="grd-kicker">07 / Contextual commands</div><div class="grd-heading"><h3>A temporary anchor</h3><p>The cursor holds a local reference on the map while gaze or gesture navigates a contextual menu. The command stays tied to the selected location.</p></div><div class="grd-evidence"><div class="grd-media"><img alt="Procedural interface study" data-src="./gifs/Signal_Lock_Field.gif" decoding="async"/></div><small>Procedural menu study / proposed gaze and gesture interaction</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>07</span></div></article><article class="grd-slide wide" hidden=""><div class="grd-kicker">08 / Interaction model</div><div class="grd-heading"><h3>Separate attention from action</h3><p>Vision proposes a target; touch or voice can confirm or revise the task. Feedback keeps the selection legible across displays.</p></div><div class="grd-evidence"><div class="grd-media"><img alt="Interaction loop diagram" data-src="./images/Signal_Lock_Interaction_Loop.jpg" decoding="async"/></div><small>Interaction loop diagram</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>08</span></div></article><article class="grd-slide wide" hidden=""><div class="grd-kicker">09 / Spatial test</div><div class="grd-heading"><h3>Midnight Miso</h3><p>A first-person Unreal Engine scenario explores how a selected destination becomes a precise, situated delivery point.</p></div><div class="grd-evidence"><div class="grd-media"><video aria-label="First-person spatial concept" data-src="./videos/Midnight_Glasses.mp4?v=2" loop="" muted="" playsinline="" preload="none"></video></div><small>First-person spatial concept</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>09</span></div></article><article class="grd-slide wide" hidden=""><div class="grd-kicker">10 / Spatial affordances</div><div class="grd-heading"><h3>One location, several destinations</h3><p>A wearable stencil reveals candidate openings and landings. The recipient can refine the destination without returning to the map.</p></div><div class="grd-evidence"><div class="grd-media sl-affordances"><video aria-label="Wearable targeting concept" data-src="./videos/Midnight_Glasses.mp4?v=2" loop="" muted="" playsinline="" preload="none"></video><img alt="Architectural stencil study" data-src="./images/Midnight_Miso_Stencil_Loop.gif" decoding="async"/></div><small>Wearable targeting concept / architectural stencil study</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>10</span></div></article><article class="grd-slide wide sl-three" hidden=""><div class="grd-kicker">11 / Disambiguation</div><div class="grd-heading"><h3>Three moments of spatial intent</h3><p>Ask when the destination is uncertain. Distinguish the assigned courier in clutter. Confirm the destination, then withdraw the cue.</p></div><div class="grd-evidence"><div class="grd-media miso-delivery-studies sl-motion-grid"><figure>
+<div class="miso-media">
+<video aria-label="A delivery drone hovers in front of the building." data-src="./videos/Miso_Select_Delivery.mp4" loop="" muted="" playsinline="" preload="none">
+
+</video>
+<div class="miso-hud-prompt">
+<svg aria-hidden="true" class="miso-hud-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.2" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.6"></circle><path class="miso-chevron" d="m4.5 6.3 3.5 3 3.5-3"></path></svg>
+<span class="miso-hud-label">Where should I deliver?</span>
+</div>
+</div>
+<figcaption><strong>Choose the drop-off</strong><span>Agent inquiry</span></figcaption>
+</figure><figure>
+<div class="miso-media">
+<video aria-label="A green marker distinguishes one courier among yellow markers at the restaurant." data-src="./videos/Miso_Read_Air_Traffic_Green.mp4" loop="" muted="" playsinline="" preload="none">
+
+</video>
+<div class="miso-hud-prompt miso-courier-prompt">
+<svg aria-hidden="true" class="miso-hud-icon miso-courier-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.1" viewbox="0 0 16 16"><circle class="miso-courier-ring" cx="8" cy="8" r="5.4"></circle><circle cx="8" cy="8" r="3.1"></circle><circle cx="8" cy="8" fill="currentColor" r="1" stroke="none"></circle></svg>
+<span class="miso-hud-label">Courier in view</span>
+</div>
+</div>
+<figcaption><strong>Courier in view</strong><span>Object disambiguation</span></figcaption>
+</figure><figure>
+<div class="miso-media">
+<video aria-label="Route lines connect drones in front of Midnight Miso as the viewpoint approaches." data-src="./videos/Miso_Restaurant_Approach.mp4" loop="" muted="" playsinline="" preload="none">
+
+</video>
+<div class="miso-hud-prompt miso-arrival-prompt">
+<svg aria-hidden="true" class="miso-hud-icon miso-confirm-icon" fill="none" focusable="false" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.5"></circle><path d="m4.7 8 2.2 2.2 4.3-4.5"></path></svg>
+<span class="miso-hud-label">Midnight Miso ahead</span>
+</div>
+</div>
+<figcaption><strong>Midnight Miso ahead</strong><span>Spatial orientation</span></figcaption>
+</figure></div><small>Recorded Unreal flights / synchronized interface overlays (not live tracking)</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>11</span></div></article><article class="grd-slide wide sl-principles-slide" hidden><div class="grd-kicker">12 / Design considerations</div><div class="grd-heading"><h3>Designing perceptual feedback</h3><p>Three principles for exchanging signals in a complex spatial environment.</p></div><div class="sl-principles-grid"><div class="sl-principle"><span>01</span><h3>Timing</h3><strong>When should a signal appear?</strong><p>Introduce feedback at the moment it becomes relevant.</p></div><div class="sl-principle"><span>02</span><h3>Spatial association</h3><strong>What should it attach to?</strong><p>Bind the cue to the agent, object or architectural feature it describes.</p></div><div class="sl-principle"><span>03</span><h3>Visual economy</h3><strong>When should it disappear?</strong><p>Withdraw feedback once it has served its purpose, preserving awareness of the surroundings.</p></div></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>12</span></div></article><article class="grd-slide cover" hidden=""><div class="grd-kicker">13 / Synthesis</div><div class="grd-heading"><h3>Intent across interfaces</h3><p>A spatial target should persist as input and viewpoint change. Separate attention, confirmation and feedback so people can refine intent without losing context.</p></div><div class="grd-evidence"><div class="grd-media"><video aria-label="Wearable interface concept" data-src="./videos/Ar_Wearables_2.mp4" loop="" muted="" playsinline="" preload="none"></video></div><small>Wearable interface concept / cross-device continuity</small></div><div class="grd-foot"><span>SIGNAL LOCK / NICHOLAS LOWE</span><span>13</span></div></article></div><div class="grd-controls"><div class="grd-index"><select aria-label="Choose slide"><option value="0">01 · Thesis</option><option value="1">02 · Planning</option><option value="2">03 · Handoff</option><option value="3">04 · Gesture</option><option value="4">05 · Design process</option><option value="5">06 · Gaze &amp; intent</option><option value="6">07 · Contextual commands</option><option value="7">08 · Interaction model</option><option value="8">09 · Spatial test</option><option value="9">10 · Spatial affordances</option><option value="10">11 · Disambiguation</option><option value="11">12 · Design considerations</option><option value="12">13 · Synthesis</option></select><span aria-live="polite" data-count="">1 / 14</span></div><div class="grd-arrows"><button aria-label="Previous slide" data-prev="" type="button"><svg aria-hidden="true" style="width:22px;height:22px;display:block;margin:auto;pointer-events:none" viewbox="0 0 24 24"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"></path></svg></button><button aria-label="Next slide" data-next="" type="button"><svg aria-hidden="true" style="width:22px;height:22px;display:block;margin:auto;pointer-events:none" viewbox="0 0 24 24"><path d="M9 4L17 12L9 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"></path></svg></button></div><div class="grd-tools"><button data-play="" type="button">Play</button><button aria-label="Toggle slide color theme" data-theme="" type="button">Light</button><button data-full="" type="button">⛶ Fullscreen</button></div></div></div></section>
     <!-- Bottom nav -->
   <div class="case-scroll-top-wrap"><a class="case-scroll-top-btn" href="#top" id="scroll-top-btn" aria-label="Scroll to top"><span class="case-scroll-top-glyph" aria-hidden="true"></span></a></div>
 
@@ -2225,5 +2336,8 @@ document.addEventListener('visibilitychange',sync);
 sync();
 })();
 </script>
+
+<script>(()=>{const root=document.getElementById('signal-presentation'), shell=root.querySelector('.grd-shell'), slides=[...root.querySelectorAll('.grd-slide')], select=root.querySelector('select'), play=root.querySelector('[data-play]'), full=root.querySelector('[data-full]');let index=0,timer=null;function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.hidden=i!==index;s.querySelectorAll('video').forEach(v=>{if(i!==index)v.pause()});if(i===index)s.querySelectorAll('[data-src]').forEach(el=>{el.addEventListener('error',()=>{if(el.dataset.fallback){el.src=el.dataset.fallback;delete el.dataset.fallback;return}el.hidden=true;const m=el.closest('.grd-media');if(m&&[...m.children].filter(x=>!x.hidden).length===1)m.classList.add('grd-single')});el.src=el.dataset.src;delete el.dataset.src});if(i===index)s.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))});select.value=index;root.querySelector('[data-count]').textContent=`${index+1} / ${slides.length}`;}function stop(){clearInterval(timer);timer=null;play.textContent='Play'}function step(n){show(index+n)}root.querySelector('[data-prev]').onclick=()=>{stop();step(-1)};root.querySelector('[data-next]').onclick=()=>{stop();step(1)};select.onchange=()=>{stop();show(+select.value)};play.onclick=()=>{if(timer)stop();else{timer=setInterval(()=>step(1),14000);play.textContent='Pause'}};full.onclick=async()=>{if(document.fullscreenElement===shell){await document.exitFullscreen();return}if(shell.classList.contains('grd-expanded')){shell.classList.remove('grd-expanded');full.textContent='⛶ Fullscreen';return}try{if(!shell.requestFullscreen)throw Error();await shell.requestFullscreen()}catch(e){shell.classList.add('grd-expanded');full.textContent='Exit full view'}};document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement===shell?'Exit fullscreen':'⛶ Fullscreen'});shell.addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName)&&e.key!=='Escape')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stop();step(e.key==='ArrowRight'?1:-1)}if(e.key==='Escape'&&shell.classList.contains('grd-expanded')){shell.classList.remove('grd-expanded');full.textContent='⛶ Fullscreen'}});let start=null;root.querySelector('.grd-stage').addEventListener('touchstart',e=>start=e.changedTouches[0].clientX,{passive:true});root.querySelector('.grd-stage').addEventListener('touchend',e=>{if(start!==null){let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50){stop();step(dx<0?1:-1)}start=null}},{passive:true});const navStage=root.querySelector('.grd-stage');let swipeAt=0;navStage.addEventListener('touchstart',()=>{swipeAt=0},{passive:true});navStage.addEventListener('touchend',e=>{if(e.changedTouches.length&&Math.abs(e.changedTouches[0].clientX-navStart)>50)swipeAt=Date.now()},{passive:true});let navStart=0;navStage.addEventListener('touchstart',e=>{navStart=e.changedTouches[0].clientX},{passive:true});navStage.addEventListener('click',e=>{if(Date.now()-swipeAt<500||e.target.closest('a,button,input,select,video[controls]'))return;const r=navStage.getBoundingClientRect();stop();step(e.clientX<r.left+r.width/2?-1:1)});const theme=root.querySelector("[data-theme]");theme.onclick=()=>{const light=shell.toggleAttribute("data-light");theme.textContent=light?"Dark":"Light"};show(0);new IntersectionObserver(entries=>{if(!entries[0].isIntersecting){stop();slides[index].querySelectorAll('video').forEach(v=>v.pause())}else slides[index].querySelectorAll('video').forEach(v=>v.play().catch(()=>{}))}).observe(shell)})();</script>
+<script>(()=>{const path='Signal_Drone.mp4'; const manualEnd=null; let end=manualEnd; const all=[...document.querySelectorAll('video')].filter(v=>[v.getAttribute('src'),v.dataset.src,v.querySelector('source')?.getAttribute('src')].some(x=>x&&x.includes(path))); if(!all.length)return; const canvas=document.createElement('canvas');canvas.width=48;canvas.height=27;const ctx=canvas.getContext('2d',{willReadFrequently:true});let prev=null,last=0,baseline=.02;const probe=all[0];function apply(){if(end===null)return;all.forEach(v=>{if(v.currentTime>=end)v.currentTime=0})}all.forEach(v=>{v.addEventListener('timeupdate',()=>{if(end!==null&&v.currentTime>=end-.08)v.currentTime=0});if(v.requestVideoFrameCallback){const loop=()=>{if(end!==null&&v.currentTime>=end-.045)v.currentTime=0;v.requestVideoFrameCallback(loop)};v.requestVideoFrameCallback(loop)}});if(manualEnd!==null)return;function scan(){if(end!==null)return;if(probe.currentTime<last){prev=null;last=0}if(probe.readyState>=2&&probe.currentTime-last>=.09){try{ctx.drawImage(probe,0,0,48,27);const pix=ctx.getImageData(0,0,48,27).data;const a=new Float32Array(48*27);for(let i=0;i<a.length;i++)a[i]=(pix[i*4]*.299+pix[i*4+1]*.587+pix[i*4+2]*.114)/255;if(prev){let delta=0;for(let i=0;i<a.length;i++)delta+=Math.abs(a[i]-prev[i]);delta/=a.length;if(probe.currentTime>1.5&&delta>Math.max(.22,baseline*4.5)){end=Math.max(.5,last);apply();return}baseline=baseline*.9+delta*.1}prev=a;last=probe.currentTime}catch(e){return}}if(probe.requestVideoFrameCallback)probe.requestVideoFrameCallback(scan)}if(probe.requestVideoFrameCallback)probe.requestVideoFrameCallback(scan);else probe.addEventListener('timeupdate',scan)})();</script>
 </body>
 </html>
