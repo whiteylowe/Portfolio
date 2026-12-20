@@ -546,8 +546,8 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 </style>
 </head>
 <body>
-<header class="nl-top"><div class="nl-in"><a href="index.html" class="nl-name">Nicholas Lowe</a>
- <nav class="nl-nav" aria-label="Site navigation"><details><summary>XR Systems</summary><div class="nl-links"><a href="signal-lock.html">Signal Lock</a><a href="spatial-companion.html">Spatial Companion</a><a href="index.html?open=xr&amp;card=Mixed+Reality+Prototypes">Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href="index.html?open=spatial&amp;card=To+Hell+With+It">To Hell With It</a><a href="index.html?open=spatial&amp;card=Naoko+Shrine">Naoko Shrine</a><a href="index.html?open=spatial&amp;card=Architecture">Architecture</a></div></details><details><summary class="nl-here">Research</summary><div class="nl-links"><a href="grey-residence.html" aria-current="page">Grey Residence</a><a href="campus-obscura.html">Campus Obscura</a><a href="index.html?open=digital-twin#digital-twin-architecture">Digital Twin Architecture</a></div></details><a href="index.html?open=about">About</a></nav>
+<header class="nl-top"><div class="nl-in"><a class='nl-name' href='/'>Nicholas Lowe</a>
+ <nav class="nl-nav" aria-label="Site navigation"><details><summary>XR Systems</summary><div class="nl-links"><a href='/signal-lock'>Signal Lock</a><a href='/spatial-companion'>Spatial Companion</a><a href='/?open=xr&amp;card=Mixed+Reality+Prototypes'>Mixed Reality Prototypes</a></div></details><details><summary>Spatial Designs</summary><div class="nl-links"><a href='/?open=spatial&amp;card=To+Hell+With+It'>To Hell With It</a><a href='/?open=spatial&amp;card=Naoko+Shrine'>Naoko Shrine</a><a href='/?open=spatial&amp;card=Architecture'>Architecture</a></div></details><details><summary class="nl-here">Research</summary><div class="nl-links"><a aria-current='page' href='/grey-residence'>Grey Residence</a><a href='/campus-obscura'>Campus Obscura</a><a href='/?open=digital-twin#digital-twin-architecture'>Digital Twin Architecture</a></div></details><a href='/?open=about'>About</a></nav>
  <div class="nl-actions"><details><summary>Contact</summary><div class="nl-links"><a href="https://www.linkedin.com/in/nicholas-lowe-2a400135/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/whiteylowe" target="_blank" rel="noopener">GitHub</a><a href="mailto:nicklowe3d@gmail.com">Email</a></div></details><button type="button" class="nl-theme" id="themeSwitch">Paper view</button></div></div></header>
 <main class="wrap">
 <div class="title">
@@ -588,6 +588,68 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 <section id="movement">
 <h2>2. Choreographies of Movement</h2>
 <p class="lede">Four kinematic studies investigate the screen as an array of coordinated architectural elements. Collective, sequential, and alternating rotations establish distinct patterns of enclosure, visual permeability, and shadow. Each sequence suggests a different relationship between the geometry of movement and the logic of control.</p>
+<style>.fin-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}.fin-grid:empty{aspect-ratio:40/13}@media(max-width:740px){.fin-grid:empty{aspect-ratio:10/13}}.fin-grid canvas{width:100%;height:auto;display:block;transition:filter .18s}@media(hover:hover){.fin-grid canvas:hover{filter:contrast(1.085) brightness(1.075)}}@media(max-width:740px){.fin-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}#light-privacy{margin:30px 0 45px;color:var(--mute)}#light-privacy figcaption{font-size:14px;line-height:1.6;margin-top:16px;text-align:center;color:var(--mute)}#light-privacy strong{color:var(--accent);font-weight:400;display:block;margin-bottom:6px}</style>
+<figure id="light-privacy"><div class="fin-grid"></div><figcaption><strong>Light and privacy</strong>The physical model turns all seven louvers together. These digital studies also test independent movement. In the middle row, three louvers screen the study while four control the view toward the entry.</figcaption></figure><script>;((grid)=>{
+const sheet=new Image(),tau=Math.PI*2,labels=['Sweep','Chevron','Study and walk','Ripple','Glide']
+const starts=[[0,.06,.1,1/6,.2,.25,.30,.35,.40,.45],[.025,.055,.11,.16,.215,Math.acos(-.2)/tau,.32,.38,.44,.5]]
+function angle(row,t,i){
+ const w=t*tau
+ if(row===0)return 90*(1-Math.cos(w))
+ if(row===1)return (i%2?-1:1)*37.5*(1-Math.cos(w))
+ if(row===2){
+ const u=(1-Math.abs(2*(t%1)-1))*9,keys=i<3?[-45,-20,0,20,45,45,45,45,45,45]:[-45,-45,-45,-45,-45,-40,-35,-30,-25,-20],k=Math.min(8,Math.floor(u))
+ return keys[k]+(keys[k+1]-keys[k])*(u-k)
+ }
+ return row===3?15+15*Math.sin(w-i*.65):-165*Math.cos(w-i*.30)
+}
+sheet.onload=()=>{
+for(let j=0;j<50;j++){
+ const row=Math.floor(j/10),col=j%10,initial=starts[row]?.[col]??col/(row===2?18:10)
+ const canvas=document.createElement('canvas'),c=canvas.getContext('2d')
+ canvas.width=480;canvas.height=312;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',labels[row]+' '+(col+1))
+ grid.append(canvas)
+ const sprite=document.createElement('canvas')
+ sprite.width=70;sprite.height=190
+ const f=sprite.getContext('2d')
+ function draw(t,settle=0){
+ c.clearRect(0,0,480,312)
+ for(let i=6;i>=0;i--){
+ const moving=angle(row,t,i),home=angle(row,initial,i)
+ const delta=((home-moving+540)%360)-180
+ const a=(720+moving+settle*delta)%360,lo=Math.floor(a),fraction=a-lo
+ f.globalCompositeOperation='copy'
+ f.globalAlpha=1-fraction
+ f.drawImage(sheet,lo%30*70,Math.floor(lo/30)*190,70,190,0,0,70,190)
+ if(fraction>0){
+ const hi=(lo+1)%360
+ f.globalCompositeOperation='lighter';f.globalAlpha=fraction
+ f.drawImage(sheet,hi%30*70,Math.floor(hi/30)*190,70,190,0,0,70,190)
+ }
+ c.drawImage(sprite,240+(i-3)*55.3-33.6,156-(i-3)*7.22-91.2,67.2,182.4)
+ }}
+ draw(initial)
+ let raf=0,phase=0,origin,held=false,from=0,exit=0
+ const period=row===4?7000:4200
+ function frame(time){
+ const since=held?0:Math.max(0,time-exit)
+ if(since>=2000){draw(initial);phase=0;raf=0;return}
+ const t=Math.min(1,Math.max(0,(since-1550)/450))
+ phase=(from+Math.max(0,time-origin-t*450)/period)%1
+ draw(initial+phase,t*t*(3-2*t))
+ raf=requestAnimationFrame(frame)
+ }
+ function run(on){
+ held=on
+ if(on){origin=performance.now();from=phase;if(!raf)raf=requestAnimationFrame(frame)}
+ else if(!on)exit=performance.now()
+ }
+ canvas.onpointerenter=e=>{if(e.pointerType==='mouse'&&!matchMedia('(prefers-reduced-motion:reduce)').matches)run(true)}
+ canvas.onpointerleave=()=>{if(held)run(false)}
+}}
+const loadFins=()=>{sheet.src='./studio-media/4cb81027cbe5.webp'
+};new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();loadFins()}},{rootMargin:'550px'}).observe(grid)
+})(document.querySelector('#light-privacy .fin-grid'))
+</script>
 <figure class="motion-figure"><div class="motion-invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7Z M17 3v4 M21 8h-4"/></svg><span>Select a movement pattern to explore.</span></div>
 <div aria-label="Motion studies selection" class="motion-console">
 <div aria-label="Select louver movement" class="motion-choices" role="group">
@@ -738,7 +800,7 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 <div class="research-insight inset"><span class="basis-kicker">Cross-scale interface</span><h3>From observing architecture to inhabiting it.</h3><p>The architectural model becomes a means of directing, experiencing and evaluating spatial change. Rather than treating the screen as either open or closed, the immersive prototype frames control as a matter of degree: privacy, solar admission and exposure. A future tangible interface could connect physical manipulation directly to the shared digital state, enabling occupants to evaluate and refine configurations from within the space.</p></div>
 <div class="intent-study inset"><h3>Intention-based control</h3><p>Rather than specifying individual fin angles, an occupant could express a spatial or environmental intention. The interface would translate that intention into an appropriate screen configuration.</p><div class="intent-grid"><div class="intent-item"><svg class="solar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><div><h4>Solar admission</h4><p>Invite direct sunlight into the interior.</p></div></div><div class="intent-item"><svg class="privacy" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 0 22 12Q12 24 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><div><h4>Selective privacy</h4><p>Preserve outward views while screening selected sightlines.</p></div></div><div class="intent-item"><svg class="neutral" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 0 22 12Q12 24 2 12Z"/><path d="M3 3l18 18"/></svg><div><h4>Full privacy</h4><p>Prioritize visual enclosure.</p></div></div><div class="intent-item"><svg class="solar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2m10-10 2-2"/><circle cx="12" cy="12" r="4"/><path d="M3 21L21 3"/></svg><div><h4>Solar protection</h4><p>Limit direct solar exposure during periods of excessive heat.</p></div></div></div></div>
 <figure class="grey-interactive" id="interactive-study">
-  <div class="grey-interactive-head"><h3>Interactive Environmental Study</h3><a class="grey-interactive-open" href="Grey_Residence_Assembly.html" target="_blank" rel="noopener">Open full view &#8599;</a></div>
+  <div class="grey-interactive-head"><h3>Interactive Environmental Study</h3><a class='grey-interactive-open' href='/grey_residence_assembly' rel='noopener' target='_blank'>Open full view &#8599;</a></div>
   <div class="grey-interactive-stage"><iframe src="Grey_Residence_Assembly.html" title="Interactive Grey Residence study of louver rotation, sunlight and visual privacy" loading="lazy" allowfullscreen></iframe></div>
   <figcaption>Compare the screen from the sidewalk and occupied rooms, or isolate the components that link its seven fins. Sunlight and privacy indicators are illustrative estimates.</figcaption>
 </figure>
@@ -791,7 +853,7 @@ body:has(.nl-top){overflow-x:clip}body:has(.nl-top) #content{padding-top:clamp(2
 </article>
 </section>
 </main>
-<div class="wrap"><footer><a href="campus-obscura.html">Campus Obscura</a><a href="index.html">Portfolio</a></footer></div>
+<div class="wrap"><footer><a href='/campus-obscura'>Campus Obscura</a><a href='/'>Portfolio</a></footer></div>
 <script>
 /* Shared theme preference across the two research pages. */
 (()=>{
